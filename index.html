@@ -45,6 +45,7 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .hint{text-align:center;color:var(--soft);font-size:14px}
 .back h2{font:800 clamp(26px,4.5vw,38px)/1.1 var(--hf);margin:8px 0 4px}
 .back .mean{font-size:19px;font-weight:600}
+.exb{display:flex;flex-direction:column;gap:6px;flex:none}.mic.sm{min-height:44px;padding:0 12px}
 .ex{margin-top:14px;padding:12px 14px;background:var(--soft-bg);border-radius:12px;display:flex;gap:10px;align-items:flex-start}
 .ex p{margin:0}.ex i{color:var(--soft);font-style:normal;display:block;font-size:15px}
 .rule{margin-top:10px;font-size:15.5px;white-space:pre-line}
@@ -271,7 +272,7 @@ function render(){
  const sayBtn=(txt,lbl,cls='')=>`<button class="say ${cls}" data-say="${esc(txt)}" aria-label="${esc(lbl)}">${spk}${cls?'':' Hear it'}</button>`;
  const esSide=`${tag}<div class="big"><p class="word">${esc(c.es)}</p>${c.g?`<p class="sub">Grammar</p>`:''}<div class="btns">${sayBtn(c.es,'Hear '+c.es)}${micBtn()}</div></div><p class="hint">Recall the meaning, then tap to check</p>`;
  const enSide=`${tag}<div class="big"><p class="word">${esc(c.en)}</p><p class="sub">Say it in Spanish, then flip</p><div class="btns">${micBtn()}</div></div><p class="hint">Tap to reveal</p>`;
- const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}${micBtn()}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${conj(c)}${c.xe?`<div class="ex">${sayBtn(c.xe,'Hear the example','sm')}<p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
+ const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}${micBtn()}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${conj(c)}${c.xe?`<div class="ex"><div class="exb">${sayBtn(c.xe,'Hear the example','sm')}${typeof talk!=='undefined'&&talk.d?`<button class="mic sm${talk.on?' on':''}" data-mic="ex" aria-label="Say the example sentence and check">${mic}<span></span></button>`:''}</div><p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
  $('front').innerHTML=dir==='es'?esSide:enSide;
  $('back').innerHTML=full;
  const N=['Again','Hard','Good','Easy'];$('grades').innerHTML=[3,2,1,0].map((g,k)=>`<button class="g${g}" data-g="${g}" aria-keyshortcuts="${k+1}">${k+1} · ${N[g]}<small>${fmt(plan(c,g).due-now())}</small></button>`).join('');
@@ -294,7 +295,7 @@ function grade(g){
 }
 // events
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;store.set('topic',topic);build()};
-$('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=e.target.closest('[data-mic]');if(mb){e.stopPropagation();if(mb.dataset.mic==='block'){const g=mb.closest('.conj').querySelector('.cg:not([hidden])');talk.start(order[i],'block',g?.dataset.k||'pr')}else talk.start(order[i]);return}
+$('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=e.target.closest('[data-mic]');if(mb){e.stopPropagation();if(mb.dataset.mic==='block'){const g=mb.closest('.conj').querySelector('.cg:not([hidden])');talk.start(order[i],'block',g?.dataset.k||'pr')}else talk.start(order[i],mb.dataset.mic==='ex'?'ex':'one');return}
  const tb=e.target.closest('[data-tense]');if(tb){e.stopPropagation();tense=tb.dataset.tense;const box=tb.closest('.conj');box.querySelectorAll('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',x===tb));box.querySelectorAll('.cg').forEach(g=>g.hidden=g.dataset.k!==tense);return}
  const ab=e.target.closest('[data-all-btn]');if(ab){e.stopPropagation();const g=ab.closest('.conj').querySelector('.cg:not([hidden])');if(g)say(g.dataset.all,ab);return}
  if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
@@ -374,7 +375,7 @@ const talk={d:null,on:false,card:null,heard:'',timer:0,quietT:0,mode:'one',tk:'p
   for(let x=1;x<=m;x++){const q=[x];for(let y=1;y<=n;y++)q[y]=Math.min(p[y]+1,q[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));p=q}
   return 1-p[n]/Math.max(m,n)},
  box(h){const el=$('speak');el.hidden=!h;el.innerHTML=h||''},
- mics(){document.querySelectorAll('[data-mic]').forEach(b=>{b.classList.toggle('on',this.on);b.lastChild.textContent=this.on?' Stop':b.dataset.mic==='block'?' Say all':' Say it'})},
+ mics(){document.querySelectorAll('[data-mic]').forEach(b=>{b.classList.toggle('on',this.on);b.lastChild.textContent=b.dataset.mic==='ex'?'':this.on?' Stop':b.dataset.mic==='block'?' Say all':' Say it'})},
  stopNow(){if(this.on)Promise.resolve(this.d.stop()).catch(()=>{})},
  quiet(ms){clearTimeout(this.quietT);this.quietT=setTimeout(()=>this.stopNow(),ms)},
  start(c,mode='one',tk='pr'){
@@ -385,7 +386,7 @@ const talk={d:null,on:false,card:null,heard:'',timer:0,quietT:0,mode:'one',tk:'p
    if(e?.code==='not_granted'){this.d=null;this.box('<p>Speech input is turned off, so the Say it button is hidden.</p>');quiet=true;render();quiet=false;$('speak').hidden=false;$('speak').innerHTML='<p>Speech input is turned off, so the Say it button is hidden.</p>'}
    else this.box('<p>The microphone could not start. Tap Say it to try again.</p>')});
   const blk=mode==='block';
-  this.box(`<p class="lbl">${blk?`Listening… say all six ${tk==='pa'?'past':'present'} forms with their pronouns, yo to ellos. Stops after 4 seconds of quiet, or tap Stop.`:'Listening… say the word or the example sentence.'}</p><p class="said" id="live"></p>`);
+  this.box(`<p class="lbl">${blk?`Listening… say all six ${tk==='pa'?'past':'present'} forms with their pronouns, yo to ellos. Stops after 4 seconds of quiet, or tap Stop.`:mode==='ex'?'Listening… say the example sentence.':'Listening… say the word or the example sentence.'}</p><p class="said" id="live"></p>`);
   clearTimeout(this.timer);this.timer=setTimeout(()=>this.stopNow(),blk?60000:15000);
   this.quiet(blk?8000:6000);
  },
@@ -412,7 +413,7 @@ You only see the transcript, not the audio. For the missed forms, infer the like
   if(!heard){this.box('<p>I didn’t catch anything. Tap Say it and speak right after.</p>');return}
   if(this.mode==='block'&&c[this.tk])return this.checkBlock(c,heard);
   const forms=[c.pr,c.pa].filter(Boolean).flatMap(f=>f.split('|').map((x,j)=>x.includes(' ')?x:PR[j].split('/')[0]+' '+x));
-  const targets=[c.es,c.xe,...forms].filter(Boolean),h=this.norm(heard);
+  const targets=(this.mode==='ex'&&c.xe?[c.xe]:[c.es,c.xe,...forms]).filter(Boolean),h=this.norm(heard);
   let best=targets[0],score=0;for(const t of targets){const v=this.sim(h,this.norm(t));if(v>score){score=v;best=t}}
   const pct=Math.round(score*100);
   this.box(`<p class="lbl">It heard</p><p class="said">“${esc(heard)}”</p><p class="lbl">Card</p><p class="said">“${esc(best)}”</p><div class="mt"><span style="width:${pct}%"></span></div><p class="lbl">${pct}% match</p><p id="fb"></p>`);
@@ -432,7 +433,7 @@ You only see the transcript, not the audio. Infer the most likely cause of each 
 (async()=>{try{
  const d=await window.claude?.use?.('dictation');if(!d)return;talk.d=d;
  d.onPartial(({text})=>{const l=$('live');if(l)l.textContent=(talk.heard+' '+text).trim();talk.quiet(talk.mode==='block'?4000:2000)});
- d.onFinal(({text})=>{talk.heard=(talk.heard+' '+text).trim();const l=$('live');if(l)l.textContent=talk.heard;talk.quiet(talk.mode==='block'?4000:1500)});
+ d.onFinal(({text})=>{talk.heard=(talk.heard+' '+text).trim();const l=$('live');if(l)l.textContent=talk.heard;talk.quiet(talk.mode==='block'?4000:talk.mode==='ex'?2500:1500)});
  d.onState(({state})=>{const was=talk.on;talk.on=state==='listening';talk.mics();if(was&&!talk.on){clearTimeout(talk.timer);clearTimeout(talk.quietT);talk.check()}});
  if(order[i]){quiet=true;render();quiet=false;if(flipped){$('card').classList.add('flip');$('grades').hidden=false}}
 }catch{}})();
