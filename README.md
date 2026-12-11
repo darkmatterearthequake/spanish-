@@ -43,7 +43,7 @@ screen also has an "Ask Claude for more cards" button. These cards are marked
 this file: ask Claude to review them and merge the good ones into
 `cards.csv`.
 
-## Speaking check (trial)
+## Speaking check
 
 Cards have a **Say it** button. Your speech is turned into text, compared
 with the card's word, example sentence or verb forms, and scored as a %
