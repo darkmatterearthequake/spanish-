@@ -1,0 +1,46 @@
+# Spanish flashcards
+
+Flashcards for the most useful Spanish words and grammar, with audio and
+spaced repetition. The app runs as a Claude artifact:
+https://claude.ai/artifact/Q9zzRGw9JWVgu66sby9kup
+
+## Files
+
+| File | What it is |
+|---|---|
+| `cards.csv` | The deck. Edit this to add, change or remove cards. |
+| `index.html` | The app: flip cards, speech, scheduling, progress sync. |
+
+## Editing cards
+
+`cards.csv` opens in any spreadsheet app. Columns:
+
+| Column | Required | Notes |
+|---|---|---|
+| `topic` | yes | Becomes a tab. Use `Grammar` for grammar cards. |
+| `spanish` | yes | Front of the card, and what is spoken. Also the card's id: renaming it starts that card's schedule over. |
+| `english` | yes | Meaning. |
+| `rule` | no | Grammar explanation. `**word**` is shown in bold; line breaks are kept. |
+| `example_es` | no | Example sentence, spoken with its own button. |
+| `example_en` | no | Translation of the example. |
+
+Save as CSV (UTF-8) so accents survive.
+
+## Publishing changes
+
+The artifact does not read this repository by itself. After changing the
+files, ask Claude to republish the artifact from `index.html` and `cards.csv`.
+
+## Progress
+
+Review progress is not stored here. It lives in the artifact's private
+per-person storage in your Claude account (with a copy in the browser), so
+it follows you across devices. Ask Claude for a snapshot if you want one
+committed here as a backup.
+
+## How scheduling works
+
+A simplified SM-2 scheduler (the Anki family). After flipping a card, press
+1 Easy, 2 Good, 3 Hard or 4 Again. Again shows the card again in a minute;
+the other grades multiply the gap between reviews by the card's ease, so
+well-known cards come back less and less often.

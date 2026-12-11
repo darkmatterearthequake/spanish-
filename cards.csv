@@ -1,0 +1,116 @@
+topic,spanish,english,rule,example_es,example_en
+Essentials,hola,hello,,¡Hola! ¿Qué tal?,Hi! How's it going?
+Essentials,adiós,goodbye,,"Adiós, hasta mañana.","Bye, see you tomorrow."
+Essentials,por favor,please,,"Un café, por favor.","A coffee, please."
+Essentials,gracias,thank you,,Muchas gracias por todo.,Thanks so much for everything.
+Essentials,de nada,you're welcome,,—Gracias. —De nada.,Thanks. You're welcome.
+Essentials,perdón,sorry / excuse me,,"Perdón, ¿dónde está el baño?","Excuse me, where's the bathroom?"
+Essentials,sí,yes,,"Sí, claro.","Yes, of course."
+Essentials,no,no / not,,No entiendo.,I don't understand.
+Essentials,bueno,"good / well, okay",,"Bueno, vamos.","Okay, let's go."
+Essentials,mucho,"a lot, much",,Te quiero mucho.,I love you a lot.
+Essentials,poco,"little, few",,Hablo un poco de español.,I speak a little Spanish.
+Essentials,más,more,,"Más despacio, por favor.","Slower, please."
+Essentials,también,"also, too",,Yo también.,Me too.
+Essentials,muy,very,,Está muy bien.,It's very good.
+Essentials,ahora,now,,Ahora no puedo.,I can't right now.
+Verbs,ser,"to be (identity, traits)",,Soy de Canadá.,I'm from Canada.
+Verbs,estar,"to be (state, location)",,Estoy cansado.,I'm tired.
+Verbs,tener,to have,,Tengo dos hermanos.,I have two siblings.
+Verbs,hacer,"to do, to make",,¿Qué haces?,What are you doing?
+Verbs,ir,to go,,Voy al trabajo.,I'm going to work.
+Verbs,poder,"can, to be able",,¿Puedo pagar con tarjeta?,Can I pay by card?
+Verbs,querer,"to want, to love",,Quiero agua.,I want water.
+Verbs,decir,"to say, to tell",,¿Cómo se dice «window»?,How do you say “window”?
+Verbs,saber,to know (facts),,No sé.,I don't know.
+Verbs,conocer,"to know (people, places)",,¿Conoces Madrid?,Do you know Madrid?
+Verbs,hablar,to speak,,¿Hablas inglés?,Do you speak English?
+Verbs,comer,to eat,,Comemos a las dos.,We eat at two.
+Verbs,vivir,to live,,Vivo en Toronto.,I live in Toronto.
+Verbs,ver,"to see, to watch",,Nos vemos luego.,See you later.
+Verbs,dar,to give,,Dame un minuto.,Give me a minute.
+Verbs,venir,to come,,¿Vienes conmigo?,Are you coming with me?
+Verbs,necesitar,to need,,Necesito ayuda.,I need help.
+Verbs,gustar,to be pleasing (like),,Me gusta el café.,I like coffee.
+Verbs,entender,to understand,,No te entiendo.,I don't understand you.
+Verbs,trabajar,to work,,Trabajo desde casa.,I work from home.
+Questions,¿qué?,what?,,¿Qué quieres?,What do you want?
+Questions,¿quién?,who?,,¿Quién es?,Who is it?
+Questions,¿dónde?,where?,,¿Dónde vives?,Where do you live?
+Questions,¿cuándo?,when?,,¿Cuándo llegas?,When do you arrive?
+Questions,¿por qué?,why?,,¿Por qué no vienes?,Why aren't you coming?
+Questions,¿cómo?,how?,,¿Cómo estás?,How are you?
+Questions,¿cuánto?,how much?,,¿Cuánto cuesta?,How much does it cost?
+Questions,¿cuál?,which?,,¿Cuál prefieres?,Which do you prefer?
+Time,hoy,today,,Hoy hace calor.,It's hot today.
+Time,mañana,tomorrow / morning,,Mañana por la mañana.,Tomorrow morning.
+Time,ayer,yesterday,,Ayer fui al cine.,Yesterday I went to the movies.
+Time,siempre,always,,Siempre llega tarde.,He always arrives late.
+Time,nunca,never,,Nunca como carne.,I never eat meat.
+Time,después,"after, later",,Después de comer.,After eating.
+Time,antes,before,,Antes de salir.,Before leaving.
+Time,la semana,the week,,La semana que viene.,Next week.
+Time,el día,the day,,Buenos días.,Good morning.
+Time,la hora,"the hour, the time",,¿Qué hora es?,What time is it?
+Time,todavía,"still, yet",,Todavía no.,Not yet.
+Time,ya,"already, now",,Ya está.,"That's it, done."
+People & things,la persona,person,,Es una buena persona.,She's a good person.
+People & things,el amigo / la amiga,friend,,Es mi amiga.,She's my friend.
+People & things,la familia,family,,Mi familia es grande.,My family is big.
+People & things,la casa,"house, home",,Estoy en casa.,I'm at home.
+People & things,el trabajo,"work, job",,Tengo mucho trabajo.,I have a lot of work.
+People & things,el agua,water,,"Agua sin gas, por favor.","Still water, please."
+People & things,la comida,"food, meal",,La comida está lista.,Food's ready.
+People & things,el dinero,money,,No tengo dinero.,I don't have money.
+People & things,la ciudad,city,,Es una ciudad bonita.,It's a pretty city.
+People & things,la calle,street,,Vivo en esta calle.,I live on this street.
+People & things,el tiempo,time / weather,,No tengo tiempo.,I don't have time.
+People & things,la cosa,thing,,Una cosa más.,One more thing.
+Describing,grande,big,,Una casa grande.,A big house.
+Describing,pequeño,small,,Un perro pequeño.,A small dog.
+Describing,nuevo,new,,Tengo un móvil nuevo.,I have a new phone.
+Describing,viejo,old,,Un coche viejo.,An old car.
+Describing,fácil,easy,,Es muy fácil.,It's very easy.
+Describing,difícil,difficult,,El examen fue difícil.,The exam was difficult.
+Describing,mejor,"better, best",,Es mejor así.,It's better this way.
+Describing,otro,"other, another",,"Otro café, por favor.","Another coffee, please."
+Describing,todo,"all, everything",,Todo bien.,All good.
+Describing,mismo,same,,Al mismo tiempo.,At the same time.
+Connectors,y,and,,Pan y vino.,Bread and wine.
+Connectors,pero,but,,"Quiero, pero no puedo.","I want to, but I can't."
+Connectors,o,or,,¿Té o café?,Tea or coffee?
+Connectors,porque,because,,Me voy porque es tarde.,I'm leaving because it's late.
+Connectors,si,if,,"Si quieres, vamos.","If you want, let's go."
+Connectors,entonces,"so, then",,"Entonces, ¿vienes?","So, are you coming?"
+Connectors,con,with,,Café con leche.,Coffee with milk.
+Connectors,sin,without,,Sin azúcar.,Without sugar.
+Connectors,para,"for, in order to",,Es para ti.,It's for you.
+Connectors,en,"in, on, at",,Estoy en la oficina.,I'm at the office.
+Connectors,aquí,here,,Ven aquí.,Come here.
+Connectors,allí,there,,Está allí.,It's over there.
+Grammar,Ser vs estar,Two verbs for “to be”,"**Ser**: who or what something is, origin, time, traits.
+**Estar**: location, feelings, temporary states, -ando/-iendo.","Soy alegre, pero hoy estoy triste.","I'm a cheerful person, but today I'm sad."
+Grammar,Gender & articles,"el, la, los, las","Nouns are masculine or feminine. Most -o words take **el**, most -a words take **la**. Plural: **los**, **las**. A, an: **un**, **una**.",El libro y la mesa.,The book and the table.
+Grammar,Adjective agreement,Adjectives match the noun,"Adjectives usually come after the noun and match its gender and number.
+niño alto, niñas altas.",Las casas blancas son bonitas.,The white houses are pretty.
+Grammar,Present tense -ar,"hablar: hablo, hablas, habla","yo -o, tú -as, él/ella/usted -a, nosotros -amos, vosotros -áis, ellos/ustedes -an.",Hablamos español en casa.,We speak Spanish at home.
+Grammar,Present tense -er / -ir,comer: como · vivir: vivo,"-er: -o, -es, -e, -emos, -éis, -en.
+-ir: -o, -es, -e, -imos, -ís, -en.",Ella come y vive aquí.,She eats and lives here.
+Grammar,Stem changes,"e→ie, o→ue, e→i","In stressed forms the stem vowel changes: quiero, puedo, pido. Not in nosotros or vosotros: queremos, podemos.","¿Puedes venir? Sí, puedo.","Can you come? Yes, I can."
+Grammar,Near future,ir a + infinitive,"The easiest way to talk about the future: a form of **ir**, then **a**, then the verb.",Voy a estudiar esta noche.,I'm going to study tonight.
+Grammar,Present progressive,estar + -ando / -iendo,"For actions happening right now: hablando, comiendo, viviendo.",Estoy trabajando.,I'm working.
+Grammar,Gustar,“It pleases me”,"The thing liked is the subject: **me gusta** + one thing, **me gustan** + several. me, te, le, nos, os, les.",Me gustan los perros.,I like dogs.
+Grammar,Hay,there is / there are,"One word for both, never changes. Past: **había** or **hubo**.",Hay un problema.,There's a problem.
+Grammar,Tener expressions,"tener hambre, tener años","Spanish says “have” where English says “be”: tener hambre, sed, frío, calor, miedo, razón, prisa, X años.",Tengo treinta años.,I'm thirty years old.
+Grammar,Negation,no goes before the verb,"Put **no** before the verb. Double negatives are correct: no ... nada, no ... nunca, no ... nadie.",No veo a nadie.,I don't see anyone.
+Grammar,Object pronouns,"lo, la, le, me, te","Pronouns go before a conjugated verb, or attach to an infinitive or command.",Lo veo. Quiero verlo.,I see it. I want to see it.
+Grammar,Reflexive verbs,"me levanto, te llamas","Action done to oneself: me, te, se, nos, os, se before the verb.",Me llamo Ana. ¿Cómo te llamas?,My name is Ana. What's yours?
+Grammar,Por vs para,Two words for “for”,"**Por**: cause, through, exchange, duration.
+**Para**: purpose, destination, deadline, recipient.",Gracias por el regalo. Es para ti.,Thanks for the gift. It's for you.
+Grammar,Preterite,"Completed past: hablé, comí","-ar: -é, -aste, -ó, -amos, -asteis, -aron.
+-er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron.",Ayer comí paella.,Yesterday I ate paella.
+Grammar,Imperfect,"Ongoing past: hablaba, comía","Background, habits, descriptions in the past.
+-ar: -aba. -er/-ir: -ía.","Cuando era niño, vivía en Lima.","When I was a kid, I lived in Lima."
+Grammar,Key irregulars,"fui, tuve, hice, dije","Preterite of ser and ir is the same: fui, fuiste, fue. Also tuve, hice, dije, pude, quise, vine, estuve.",Fui a la playa y tuve suerte.,I went to the beach and got lucky.
+Grammar,Commands,¡Habla! ¡Come! ¡Ven!,"tú command = él form of the present: habla, come. Irregular: ven, ten, haz, di, ve, pon, sal, sé.",Ven aquí y siéntate.,Come here and sit down.
+Grammar,Subjunctive basics,quiero que + subjunctive,"After wishes, doubt, emotion and “que”. -ar verbs take -e, -er/-ir take -a.",Quiero que vengas.,I want you to come.
