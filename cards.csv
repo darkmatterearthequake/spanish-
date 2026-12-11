@@ -114,3 +114,74 @@ Grammar,Imperfect,"Ongoing past: hablaba, comía","Background, habits, descripti
 Grammar,Key irregulars,"fui, tuve, hice, dije","Preterite of ser and ir is the same: fui, fuiste, fue. Also tuve, hice, dije, pude, quise, vine, estuve.",Fui a la playa y tuve suerte.,I went to the beach and got lucky.
 Grammar,Commands,¡Habla! ¡Come! ¡Ven!,"tú command = él form of the present: habla, come. Irregular: ven, ten, haz, di, ve, pon, sal, sé.",Ven aquí y siéntate.,Come here and sit down.
 Grammar,Subjunctive basics,quiero que + subjunctive,"After wishes, doubt, emotion and “que”. -ar verbs take -e, -er/-ir take -a.",Quiero que vengas.,I want you to come.
+Restaurant,una mesa para dos,a table for two,,¿Tienen una mesa para dos?,Do you have a table for two?
+Restaurant,la reserva,the reservation,,Tengo una reserva a nombre de García.,I have a reservation under García.
+Restaurant,la carta,the menu,,"¿Nos trae la carta, por favor?","Could you bring us the menu, please?"
+Restaurant,el menú del día,set menu of the day (usually lunch),,El menú del día incluye bebida y postre.,The set menu includes a drink and dessert.
+Restaurant,¿Qué me recomienda?,What do you recommend?,,¿Qué me recomienda de la casa?,What house specialty do you recommend?
+Restaurant,quisiera,I would like,,"Quisiera la sopa, por favor.","I'd like the soup, please."
+Restaurant,para mí,for me (when ordering),,"Para mí, el pescado.",The fish for me.
+Restaurant,de primero / de segundo,as a first course / as a main,,"De primero, gazpacho; de segundo, pollo.","Gazpacho to start, then chicken."
+Restaurant,el postre,dessert,,¿Qué hay de postre?,What is there for dessert?
+Restaurant,soy alérgico / alérgica a,I'm allergic to,,Soy alérgica a los frutos secos.,I'm allergic to nuts.
+Restaurant,vegetariano,vegetarian,,¿Tienen platos vegetarianos?,Do you have vegetarian dishes?
+Restaurant,sin gluten,gluten-free,,¿Este plato es sin gluten?,Is this dish gluten-free?
+Restaurant,picante,spicy,,¿Es muy picante?,Is it very spicy?
+Restaurant,¡Buen provecho!,Enjoy your meal!,,¡Buen provecho a todos!,"Enjoy your meal, everyone!"
+Restaurant,¡Está riquísimo!,It's delicious!,,La paella está riquísima.,The paella is delicious.
+Restaurant,para llevar,"to go, takeaway",,"Dos cafés para llevar, por favor.","Two coffees to go, please."
+Restaurant,la cuenta,"the bill, the check",,"La cuenta, por favor.","The bill, please."
+Restaurant,la propina,the tip,,¿La propina está incluida?,Is the tip included?
+Food & drink,las tapas,small shared plates,,Vamos de tapas esta noche.,Let's go out for tapas tonight.
+Food & drink,la ración,a full plate to share,,"Una ración de calamares, por favor.","A plate of squid, please."
+Food & drink,¿Me pone…?,"Could I have…? (ordering, Spain)",,¿Me pone medio kilo de tomates?,Could I have half a kilo of tomatoes?
+Food & drink,probar,"to try, to taste",,¿Puedo probarlo?,Can I taste it?
+Food & drink,el desayuno,breakfast,,¿El desayuno está incluido?,Is breakfast included?
+Food & drink,la cena,dinner,,Aquí la cena es a las nueve.,Here dinner is at nine.
+Food & drink,el pan,bread,,¿Nos trae más pan?,Could you bring us more bread?
+Food & drink,el queso,cheese,,Un plato de queso manchego.,A plate of Manchego cheese.
+Food & drink,el jamón,cured ham,,Una ración de jamón ibérico.,A plate of Iberian ham.
+Food & drink,el pescado,fish (as food),,El pescado del día es merluza.,Today's fish is hake.
+Food & drink,el marisco,"seafood, shellfish",,Me encanta el marisco.,I love seafood.
+Food & drink,la carne,meat,,No como carne.,I don't eat meat.
+Food & drink,el pollo,chicken,,Pollo asado con patatas.,Roast chicken with potatoes.
+Food & drink,las verduras,vegetables,,Una sopa de verduras.,A vegetable soup.
+Food & drink,la fruta,fruit,,Fruta del tiempo.,Seasonal fruit.
+Food & drink,a la plancha,grilled (on a hot plate),,Gambas a la plancha.,Grilled prawns.
+Food & drink,frito,fried,,Pescado frito y una ensalada.,Fried fish and a salad.
+Food & drink,el aceite de oliva,olive oil,,Pan con tomate y aceite de oliva.,Bread with tomato and olive oil.
+Food & drink,el vino tinto / blanco,red / white wine,,"Una copa de vino tinto, por favor.","A glass of red wine, please."
+Food & drink,la cerveza,beer,,Una cerveza bien fría.,A nice cold beer.
+Food & drink,una caña,a small draft beer (Spain),,"Dos cañas, por favor.","Two small beers, please."
+Food & drink,un cortado,espresso with a dash of milk,,"Un cortado y un té, por favor.","An espresso with milk and a tea, please."
+Food & drink,el mercado,market,,El mercado abre a las ocho.,The market opens at eight.
+Museums & art,el museo,museum,,¿A qué hora abre el museo?,What time does the museum open?
+Museums & art,el horario,"opening hours, schedule",,¿Cuál es el horario del museo?,What are the museum's opening hours?
+Museums & art,abierto / cerrado,open / closed,,El museo está cerrado los lunes.,The museum is closed on Mondays.
+Museums & art,la taquilla,ticket office,,La taquilla está a la derecha.,The ticket office is on the right.
+Museums & art,la entrada,"ticket (for entry), entrance",,"Dos entradas, por favor.","Two tickets, please."
+Museums & art,gratis,free (no cost),,La entrada es gratis los domingos por la tarde.,Entry is free on Sunday afternoons.
+Museums & art,el descuento,discount,,¿Hay descuento para estudiantes?,Is there a student discount?
+Museums & art,la visita guiada,guided tour,,¿Hay visitas guiadas en inglés?,Are there guided tours in English?
+Museums & art,la audioguía,audio guide,,"Una audioguía en inglés, por favor.","An audio guide in English, please."
+Museums & art,la exposición,exhibition,,Hay una exposición temporal de Goya.,There's a temporary Goya exhibition.
+Museums & art,la sala,gallery room,,¿En qué sala está Las Meninas?,Which room is Las Meninas in?
+Museums & art,el cuadro,painting,,Es mi cuadro favorito.,It's my favorite painting.
+Museums & art,la obra,work (of art),,Es una obra de Picasso.,It's a work by Picasso.
+Museums & art,el pintor / la pintora,painter,,Frida Kahlo fue una pintora mexicana.,Frida Kahlo was a Mexican painter.
+Museums & art,la escultura,sculpture,,Una escultura de mármol.,A marble sculpture.
+Museums & art,el siglo,century,,Es un cuadro del siglo diecisiete.,It's a seventeenth-century painting.
+Museums & art,se prohíbe,it's not allowed,,Se prohíbe hacer fotos con flash.,Flash photography is not allowed.
+Museums & art,el guardarropa,cloakroom,,Hay que dejar la mochila en el guardarropa.,You have to leave your backpack in the cloakroom.
+Museums & art,la catedral,cathedral,,La catedral es gótica.,The cathedral is Gothic.
+Museums & art,el casco antiguo,old town,,Paseamos por el casco antiguo.,We're strolling through the old town.
+Getting around,¿Dónde está…?,Where is…?,,¿Dónde está la estación de metro?,Where is the metro station?
+Getting around,a la derecha,to the right,,Gire a la derecha.,Turn right.
+Getting around,a la izquierda,to the left,,El museo está a la izquierda.,The museum is on the left.
+Getting around,todo recto,straight ahead,,Siga todo recto.,Go straight ahead.
+Getting around,cerca,"near, close",,¿Está cerca de aquí?,Is it near here?
+Getting around,lejos,far,,No está lejos.,It's not far.
+Getting around,la estación,station,,La estación de tren está en el centro.,The train station is downtown.
+Getting around,la parada,"stop (bus, tram)",,¿Dónde está la parada del autobús?,Where's the bus stop?
+Getting around,el billete,ticket (transport; boleto in Latin America),,Un billete de ida y vuelta.,A round-trip ticket.
+Getting around,los servicios,restrooms,,¿Dónde están los servicios?,Where are the restrooms?
