@@ -21,6 +21,7 @@ https://claude.ai/artifact/Q9zzRGw9JWVgu66sby9kup
 | `spanish` | yes | Front of the card, and what is spoken. Also the card's id: renaming it starts that card's schedule over. |
 | `english` | yes | Meaning. |
 | `rule` | no | Grammar explanation. `**word**` is shown in bold; line breaks are kept. |
+| `note` | no | Extra explanation on the back: usage, irregular forms, common mistakes, regional differences. `**word**` is bold. |
 | `example_es` | no | Example sentence, spoken with its own button. |
 | `example_en` | no | Translation of the example. |
 
