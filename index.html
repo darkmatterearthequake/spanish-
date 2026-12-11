@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish essentials flashcards</title>
-<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, Say it and Say all buttons check your speech, including a whole conjugation, against the card with feedback from Claude, and when the deck runs out Claude writes more cards. Five selectable styles: blue azulejo tiles, a red market stall, a framed museum gallery, a wine-red tapas evening and a transit-map metro look. Similar to Anki or Quizlet decks.">
+<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, Say it and Say all buttons check your speech, including a whole conjugation, against the card with feedback from Claude, and when the deck runs out Claude writes more cards. Styled like a museum gallery: each card hangs in a rounded black frame on white walls, with gold frames at night. Similar to Anki or Quizlet decks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,800&family=DM+Sans:wght@400;500;700&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
-<script>try{const l=JSON.parse(localStorage.getItem('esfc:look'));if(l&&l!=='original')document.documentElement.dataset.look=l}catch{}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#1846a3,#0b1d45);--tile:light-dark(#ffffff,#13254f);--ink:light-dark(#0e1a36,#eef2fb);--soft:light-dark(#4a5878,#a9b6d6);--blue:light-dark(#1846a3,#7fa4ff);--sun:#ffb703;--line:light-dark(#dfe5f2,#263a6b);--on:#fff;--hf:Rubik,system-ui,sans-serif;--bf:Inter,system-ui,sans-serif;--soft-bg:var(--soft-bg);--chip:var(--chip);--tipbg:light-dark(#fff4d6,#2b2614);--glass:rgba(255,255,255,.13);--acc-ink:#1b1300;--pri-ink:light-dark(#fff,#0b1d45);--r:22px;--br:12px;--shadow:0 18px 0 -6px rgba(0,0,0,.18),0 30px 60px rgba(0,0,0,.25);--pat:radial-gradient(circle at 0 0,transparent 26px,rgba(255,255,255,.07) 27px,rgba(255,255,255,.07) 29px,transparent 30px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.06) 6px,transparent 7px);--pats:60px 60px;--lc:var(--sun)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#141414);--tile:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f2f0ea);--soft:light-dark(#6b6b6b,#a8a59c);--blue:light-dark(#141414,#d4b45a);--sun:light-dark(#b3001b,#d4b45a);--line:light-dark(#d9d9d4,#3a3a36);--on:light-dark(#141414,#f2f0ea);--frame:light-dark(#1a1a1a,#b8963e);--hf:"Playfair Display",Georgia,serif;--bf:Inter,system-ui,sans-serif;--soft-bg:light-dark(#f1f1ee,#262626);--chip:light-dark(#f6f6f3,#262626);--tipbg:light-dark(#f6f6f3,#262626);--glass:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07));--acc-ink:light-dark(#fff,#141414);--pri-ink:light-dark(#fff,#141414);--r:26px;--br:3px;--shadow:0 26px 40px -18px rgba(0,0,0,.45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip;min-height:100vh;
-background-image:var(--pat);background-size:var(--pats)}
+}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1040px;margin:0 auto}
 header{color:var(--on);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
@@ -71,7 +70,7 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .say{background:var(--sun);color:var(--acc-ink);display:inline-flex;align-items:center;gap:8px;position:relative;z-index:2}
 .say.sm{min-height:44px;padding:0 12px;flex:none}
 .say svg{width:20px;height:20px}
-.say.talking{box-shadow:0 0 0 4px rgba(255,183,3,.35)}
+.say.talking{box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 35%,transparent)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .row .grow{flex:1}
 .nav{background:var(--glass);color:var(--on)}
@@ -94,56 +93,21 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 .note{font-size:13px;color:var(--soft);margin:0}
 .warn{background:#fff1c9;color:#5a4100;border-radius:12px;padding:10px 12px;font-size:14px;display:none}
 
-/* style picker */
-.lk{display:grid;gap:6px}.lk>span{font-size:14px;font-weight:600;color:var(--soft)}
-.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-.looks button{min-height:64px;display:grid;gap:6px;justify-items:start;align-content:center;padding:8px 10px;background:var(--soft-bg);color:var(--ink);font-size:14px;border:2px solid transparent;border-radius:12px}
-.looks button[aria-pressed=true]{border-color:var(--blue)}
-.looks i{display:flex;gap:3px}.looks i b{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
-
-/* Mercado: market stall */
-:root[data-look=mercado]{--bg:light-dark(#c81d25,#4a0b0f);--tile:light-dark(#fffaf2,#2a1512);--ink:light-dark(#2b1208,#fff1e6);--soft:light-dark(#7a4b3a,#d9b8a8);--blue:light-dark(#1b7a43,#7fd6a0);--sun:#ffbe0b;--line:light-dark(#e9c9a8,#5a3328);--hf:"Baloo 2",system-ui,sans-serif;--bf:Nunito,system-ui,sans-serif;--soft-bg:light-dark(#fbeedc,#3a1d18);--chip:light-dark(#fdf3e6,#3a1d18);--tipbg:light-dark(#fff0c2,#3d2a0c);--acc-ink:#3a1d00;--pri-ink:light-dark(#fff,#0f2a18);--r:10px;--br:10px;--shadow:8px 8px 0 light-dark(#7a0f15,#000);--pat:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 18px,transparent 18px 36px);--pats:auto}
-[data-look=mercado] .face::before{border:2px dashed var(--line);border-radius:6px}
-[data-look=mercado] .tabs button{border-radius:999px}
-[data-look=mercado] header{border-bottom:3px dashed rgba(255,255,255,.35);padding-bottom:14px}
-
-/* Museo: gallery wall */
-:root[data-look=museo]{--bg:light-dark(#fbfbf9,#141414);--tile:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f2f0ea);--soft:light-dark(#6b6b6b,#a8a59c);--blue:light-dark(#141414,#d4b45a);--sun:light-dark(#b3001b,#d4b45a);--line:light-dark(#d9d9d4,#3a3a36);--on:light-dark(#141414,#f2f0ea);--hf:"Playfair Display",Georgia,serif;--bf:Inter,system-ui,sans-serif;--soft-bg:light-dark(#f1f1ee,#262626);--chip:light-dark(#f6f6f3,#262626);--tipbg:light-dark(#f6f6f3,#262626);--glass:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.07));--acc-ink:light-dark(#fff,#141414);--pri-ink:light-dark(#fff,#141414);--r:3px;--br:3px;--shadow:0 26px 40px -18px rgba(0,0,0,.45);--pat:none}
-[data-look=museo] .face{border:16px solid light-dark(#1a1a1a,#b8963e);padding:clamp(16px,3.5vw,30px)}
-[data-look=museo] .face::before{inset:8px;border:1px solid var(--line);border-radius:0}
-[data-look=museo] .word,[data-look=museo] .back h2,[data-look=museo] h1{font-weight:700}
-[data-look=museo] .tabs button{background:none;color:var(--soft);border-radius:0;border-bottom:2px solid transparent;padding:0 10px}
-[data-look=museo] .tabs button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--sun)}
-[data-look=museo] .tip{border-radius:0;background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-style:italic}
-[data-look=museo] .tag{color:var(--soft);font-weight:500}
-[data-look=museo] .stats b{color:var(--ink)}
-
-/* Noche de tapas: evening bar */
-:root[data-look=tapas]{--bg:light-dark(#4a0e23,#22050f);--tile:light-dark(#fff4ef,#3a1420);--ink:light-dark(#2a0a14,#ffe9ef);--soft:light-dark(#7d4a58,#d6a9b5);--blue:light-dark(#8c1c3c,#ff8fab);--sun:#a7c957;--line:light-dark(#f3d3d9,#5b2533);--hf:Fraunces,Georgia,serif;--bf:"DM Sans",system-ui,sans-serif;--soft-bg:light-dark(#fbe3e6,#4a1b29);--chip:light-dark(#fdeef0,#4a1b29);--tipbg:light-dark(#eef6dc,#2f3a19);--acc-ink:#1d2a05;--pri-ink:light-dark(#fff,#2a0a14);--r:30px;--br:999px;--shadow:0 24px 60px rgba(0,0,0,.45);--pat:radial-gradient(circle at 20px 20px,rgba(167,201,87,.13) 5px,transparent 6px),radial-gradient(circle at 60px 50px,rgba(255,255,255,.05) 3px,transparent 4px);--pats:80px 70px}
-[data-look=tapas] .face::before{border:none}
-[data-look=tapas] .word,[data-look=tapas] .back h2{font-style:italic;font-weight:800}
-[data-look=tapas] .grades button,[data-look=tapas] .cg button,[data-look=tapas] .rs div,[data-look=tapas] aside,[data-look=tapas] .speak,[data-look=tapas] .ex,[data-look=tapas] .tip,[data-look=tapas] .looks button{border-radius:18px}
-[data-look=tapas] select{border-radius:14px}
-
-/* Metro: transit map */
-:root[data-look=metro]{--bg:light-dark(#ffffff,#0e1116);--tile:light-dark(#fff,#171b22);--ink:light-dark(#0e1116,#e8eaed);--soft:light-dark(#555b66,#9aa3b2);--blue:light-dark(#0a5cff,#6f9dff);--sun:#ffb400;--line:light-dark(#0e1116,#e8eaed);--on:light-dark(#0e1116,#e8eaed);--hf:Figtree,system-ui,sans-serif;--bf:Figtree,system-ui,sans-serif;--soft-bg:light-dark(#f0f2f5,#222833);--chip:light-dark(#f5f6f8,#222833);--tipbg:light-dark(#fff3d1,#33290d);--glass:light-dark(#f0f2f5,#222833);--acc-ink:#1a1200;--pri-ink:#fff;--r:20px;--br:999px;--shadow:none;--pat:none}
-[data-look=metro] .face{border:4px solid var(--line)}
-[data-look=metro] .face{padding-top:12px}
-[data-look=metro] .face::before{inset:0 0 auto;height:48px;border:0;border-radius:0;background:var(--lc)}
-[data-look=metro] .tag{position:relative;color:#fff;min-height:36px;align-items:center;font-weight:700}
-[data-look=metro] .tabs button{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--line);background:var(--tile)}
-[data-look=metro] .tabs button::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 2px var(--tile),0 0 0 4px var(--lc)}
-[data-look=metro] .tabs button[aria-pressed=true]{background:var(--line);color:var(--tile)}
-[data-look=metro] .word,[data-look=metro] h1,[data-look=metro] .back h2{font-weight:800;letter-spacing:-.02em}
-[data-look=metro] aside,[data-look=metro] .speak{border:3px solid var(--line)}
-[data-look=metro] .grades button{border:3px solid var(--line)}
+.face{border:16px solid var(--frame);padding:clamp(16px,3.5vw,30px)}
+.face::before{inset:8px;border:1px solid var(--line);border-radius:6px}
+.word,.back h2,h1{font-weight:700}
+.tabs button{background:none;color:var(--soft);border-radius:0;border-bottom:2px solid transparent;padding:0 10px}
+.tabs button[aria-pressed=true]{background:none;color:var(--ink);border-bottom-color:var(--sun)}
+.tip{border-radius:0;background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-style:italic}
+.tag{color:var(--soft);font-weight:500}
+.stats b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.card,.bar span{transition:none}}
 </style>
 </head>
 <body>
 <div class="band"><div class="wrap">
 <header>
-<div><h1>Spanish essentials</h1><p>The words and grammar that cover most everyday Spanish. Tap a card to flip it; tap the yellow button to hear it.</p></div>
+<div><h1>Spanish essentials</h1><p>The words and grammar that cover most everyday Spanish. Tap a card to flip it; tap Hear it to listen.</p></div>
 <div class="stats"><div><b id="sDue">0</b>due now</div><div><b id="sNew">0</b>new</div><div><b id="sKnown">0</b>learned</div><button class="gear" id="setBtn" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Topics"></nav>
@@ -166,7 +130,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 </div>
 <aside id="settings" aria-label="Practice settings">
 <div class="sh"><h3>Practice settings</h3><button class="ghost x" id="setClose" aria-label="Hide settings">Hide</button></div>
-<div class="lk"><span>Style</span><div class="looks" id="looks"></div></div>
 <div><div class="bar"><span id="bar"></span></div><p class="note" id="barTxt"></p></div>
 <p class="note">After flipping, grade how well you remembered. <b>Again</b> brings the card back in a minute; <b>Hard</b>, <b>Good</b> and <b>Easy</b> push it further out, and each correct review stretches the gap, following the forgetting curve.</p>
 <label for="mode">Study mode<select id="mode"><option value="srs">Spaced review (due cards first)</option><option value="browse">Browse every card</option></select></label>
@@ -199,11 +162,6 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('esfc:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('esfc:'+k,JSON.stringify(v))}catch{}}};
 let quiet=false;
 const mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-const LC=['#37474f','#e6261f','#0a5cff','#00a05a','#8e44ad','#e86a00','#00897b','#d81b60','#6d4c41','#3949ab','#c62828','#2e7d32','#5e35b1','#ad1457','#00695c'];
-const lc=t=>LC[Math.max(0,topics.indexOf(t))%LC.length];
-const LOOKS=[['original','Original',['#1846a3','#ffb703','#ffffff']],['mercado','Mercado',['#c81d25','#ffbe0b','#1b7a43']],['museo','Museo',['#fbfbf9','#141414','#b3001b']],['tapas','Noche de tapas',['#4a0e23','#a7c957','#fff4ef']],['metro','Metro',['#e6261f','#0a5cff','#00a05a']]];
-function setLook(k){if(!LOOKS.some(x=>x[0]===k))k='original';if(k==='original')delete document.documentElement.dataset.look;else document.documentElement.dataset.look=k;store.set('look',k);
- $('looks').innerHTML=LOOKS.map(([v,n,sw])=>`<button data-look="${v}" aria-pressed="${v===k}"><i>${sw.map(c=>`<b style="background:${c}"></b>`).join('')}</i>${n}</button>`).join('')}
 const PR=['yo','tú','él/ella/usted','nosotros','vosotros','ellos/ustedes'];let tense='pr';
 let S=store.get('srs',{}),day=store.get('day',{d:'',n:0}),mode=store.get('mode','srs'),topic=store.get('topic','All'),dir=store.get('dir','es'),rate=store.get('rate',0.85),auto=store.get('auto',false),voiceName=store.get('voice','');
 let order=[],i=0,flipped=false;
@@ -285,7 +243,7 @@ function build(keep){
  if(typeof gen!=='undefined')gen.check();
 }
 function render(){
- $('tabs').innerHTML=topics.map(t=>`<button aria-pressed="${t===topic}" data-t="${esc(t)}" style="--lc:${lc(t)}">${esc(t)}</button>`).join('');
+ $('tabs').innerHTML=topics.map(t=>`<button aria-pressed="${t===topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
  const scope=cards.filter(c=>topic==='All'||c.t===topic),k=scope.filter(learned).length;
  $('sDue').textContent=scope.filter(isDue).length;$('sNew').textContent=scope.filter(c=>!st(c)).length;$('sKnown').textContent=k;
  $('bar').style.width=(scope.length?k/scope.length*100:0)+'%';
@@ -293,7 +251,6 @@ function render(){
  flipped=false;$('card').classList.remove('flip');$('grades').hidden=true;
  if(!quiet&&typeof talk!=='undefined'&&!talk.on&&talk.card!==order[i])talk.box('');
  const c=order[i];
- $('card').style.setProperty('--lc',lc(c?c.t:topic));
  if(!c){
   const next=scope.filter(st).map(c=>st(c).due).sort((a,b)=>a-b)[0];
   const msg=next?`Next card is due in ${fmt(Math.max(0,next-now()))}.`:'';
@@ -344,7 +301,6 @@ $('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 const setOpen=o=>{$('stage').classList.toggle('focus',!o);$('setBtn').setAttribute('aria-expanded',o);store.set('showSet',o);if(o&&innerWidth<=820)$('settings').scrollIntoView({block:'nearest'})};
 setOpen(store.get('showSet',false));
-setLook(store.get('look','original'));$('looks').onclick=e=>{const b=e.target.closest('[data-look]');if(b)setLook(b.dataset.look)};
 $('setBtn').onclick=()=>setOpen($('stage').classList.contains('focus'));$('setClose').onclick=()=>{setOpen(false);$('setBtn').focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stage').classList.contains('focus'))setOpen(false)});
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b)grade(+b.dataset.g)};
