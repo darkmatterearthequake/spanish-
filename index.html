@@ -27,7 +27,11 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .tabs button{flex:none;background:rgba(255,255,255,.12);color:var(--on)}
 .tabs button[aria-pressed=true]{background:var(--sun);color:#1b1300}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;margin-top:14px;align-items:start}
-@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}aside{order:-1}}
+.stage.focus{grid-template-columns:minmax(0,1fr);max-width:680px;margin-inline:auto}.stage.focus aside{display:none}
+.stats{align-items:center}.gear{background:rgba(255,255,255,.14);color:var(--on);display:inline-flex;align-items:center;gap:8px}.gear svg{width:20px;height:20px}
+.gear[aria-expanded=true]{background:var(--sun);color:#1b1300}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}.x{min-height:40px;padding:0 12px;font-size:14px}
 .scene{perspective:1400px}
 .card{position:relative;height:clamp(380px,58vh,500px);transition:transform .5s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
 .card.flip{transform:rotateY(180deg)}
@@ -94,10 +98,10 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 <div class="band"><div class="wrap">
 <header>
 <div><h1>Spanish essentials</h1><p>The words and grammar that cover most everyday Spanish. Tap a card to flip it; tap the yellow button to hear it.</p></div>
-<div class="stats"><div><b id="sDue">0</b>due now</div><div><b id="sNew">0</b>new</div><div><b id="sKnown">0</b>learned</div></div>
+<div class="stats"><div><b id="sDue">0</b>due now</div><div><b id="sNew">0</b>new</div><div><b id="sKnown">0</b>learned</div><button class="gear" id="setBtn" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Settings</button></div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Topics"></nav>
-<div class="stage">
+<div class="stage focus" id="stage">
 <div>
 <div class="warn" id="warn">This browser has no Spanish voice installed, so a default voice will read the cards. On most phones you can add one under the system's text-to-speech settings.</div>
 <div class="scene"><div class="card" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip">
@@ -114,8 +118,8 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 <div class="grades" id="grades" aria-label="How well did you remember it?"></div>
 <p class="pos" id="gen" aria-live="polite"></p>
 </div>
-<aside>
-<h3>Practice settings</h3>
+<aside id="settings" aria-label="Practice settings">
+<div class="sh"><h3>Practice settings</h3><button class="ghost x" id="setClose" aria-label="Hide settings">Hide</button></div>
 <div><div class="bar"><span id="bar"></span></div><p class="note" id="barTxt"></p></div>
 <p class="note">After flipping, grade how well you remembered. <b>Again</b> brings the card back in a minute; <b>Hard</b>, <b>Good</b> and <b>Easy</b> push it further out, and each correct review stretches the gap, following the forgetting curve.</p>
 <label for="mode">Study mode<select id="mode"><option value="srs">Spaced review (due cards first)</option><option value="browse">Browse every card</option></select></label>
@@ -285,6 +289,10 @@ $('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=
  const ab=e.target.closest('[data-all-btn]');if(ab){e.stopPropagation();const g=ab.closest('.conj').querySelector('.cg:not([hidden])');if(g)say(g.dataset.all,ab);return}
  if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+const setOpen=o=>{$('stage').classList.toggle('focus',!o);$('setBtn').setAttribute('aria-expanded',o);store.set('showSet',o);if(o&&innerWidth<=820)$('settings').scrollIntoView({block:'nearest'})};
+setOpen(store.get('showSet',false));
+$('setBtn').onclick=()=>setOpen($('stage').classList.contains('focus'));$('setClose').onclick=()=>{setOpen(false);$('setBtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('stage').classList.contains('focus'))setOpen(false)});
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b)grade(+b.dataset.g)};
 $('mode').value=mode;$('mode').onchange=e=>{mode=e.target.value;store.set('mode',mode);build()};
 $('dir').value=dir;$('dir').onchange=e=>{dir=e.target.value;store.set('dir',dir);render()};
