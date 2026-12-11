@@ -1,187 +1,187 @@
-topic,spanish,english,rule,note,example_es,example_en
-Essentials,hola,hello,,"Works any time of day, formal or casual. The h is always silent in Spanish: say “OH-la”.",¡Hola! ¿Qué tal?,Hi! How's it going?
-Essentials,adiós,goodbye,,"A full goodbye. For “see you later”, people more often say **hasta luego** or **nos vemos**. In some countries **chao** is common.","Adiós, hasta mañana.","Bye, see you tomorrow."
-Essentials,por favor,please,,Spanish speakers use it a little less than English speakers; a friendly tone does much of the work. Put it at the end of a request.,"Un café, por favor.","A coffee, please."
-Essentials,gracias,thank you,,"Add **muchas** to make it stronger: **muchas gracias**. To thank someone for something, use **por**: gracias **por** la cena.",Muchas gracias por todo.,Thanks so much for everything.
-Essentials,de nada,you're welcome,,"The standard reply to gracias. Also common: **no hay de qué** and, more formally, **a usted**.",—Gracias. —De nada.,Thanks. You're welcome.
-Essentials,perdón,sorry / excuse me,,"Use it to apologise or to get past someone. **Disculpe** is a polite way to get a stranger's attention, such as a waiter.","Perdón, ¿dónde está el baño?","Excuse me, where's the bathroom?"
-Essentials,sí,yes,,"The accent matters: **sí** is “yes”, **si** without an accent is “if”.","Sí, claro.","Yes, of course."
-Essentials,no,no / not,,Goes straight before the verb: **no hablo**. Spanish happily uses double negatives: **no** sé **nada**.,No entiendo.,I don't understand.
-Essentials,bueno,"good / well, okay",,"Also used alone as a filler, like “well” or “okay”. Before a masculine noun it shortens to **buen**: un **buen** día.","Bueno, vamos.","Okay, let's go."
-Essentials,mucho,"a lot, much",,"As an adjective it agrees with the noun: **mucha** agua, **muchos** museos. As an adverb it never changes: me gusta **mucho**.",Te quiero mucho.,I love you a lot.
-Essentials,poco,"little, few",,**Poco** alone sounds negative (“not much”). **Un poco** is the positive “a little”: hablo **un poco**.,Hablo un poco de español.,I speak a little Spanish.
-Essentials,más,more,,"Written with an accent. Useful phrases: **más despacio** (slower), **algo más** (something else), **nada más** (nothing else).","Más despacio, por favor.","Slower, please."
-Essentials,también,"also, too",,"Agrees with a positive statement. To agree with a negative one, use **tampoco**: “No como carne.” “Yo **tampoco**.”",Yo también.,Me too.
-Essentials,muy,very,,"Goes before adjectives and adverbs: **muy** bien. It never goes before **mucho**: say **muchísimo**, not “muy mucho”.",Está muy bien.,It's very good.
-Essentials,ahora,now,,"**Ahora mismo** means “right now”. In Mexico **ahorita** can mean “in a bit”, which may be quite a while.",Ahora no puedo.,I can't right now.
-Verbs,ser,"to be (identity, traits)",,"Irregular: soy, eres, es, somos, sois, son. Use it for who or what something is, origin, profession, time and events.",Soy de Canadá.,I'm from Canada.
-Verbs,estar,"to be (state, location)",,"Irregular yo form: **estoy**, estás, está, estamos, estáis, están. Use it for where things are and how they are right now.",Estoy cansado.,I'm tired.
-Verbs,tener,to have,,"Irregular: tengo, tienes, tiene, tenemos, tenéis, tienen. **Tener que** + verb means “to have to”: tengo que irme.",Tengo dos hermanos.,I have two siblings.
-Verbs,hacer,"to do, to make",,"Yo form: **hago**. Also used for weather: **hace** calor, **hace** frío. **Hace** dos años means “two years ago”.",¿Qué haces?,What are you doing?
-Verbs,ir,to go,,"Fully irregular: voy, vas, va, vamos, vais, van. Almost always followed by **a**: voy **a** Madrid. **Vamos** also means “let's go”.",Voy al trabajo.,I'm going to work.
-Verbs,poder,"can, to be able",,"Stem change o→ue: **puedo**, **puedes**, **puede**, podemos. The easiest polite way to ask for something: ¿**Puede** repetir?",¿Puedo pagar con tarjeta?,Can I pay by card?
-Verbs,querer,"to want, to love",,"Stem change e→ie: **quiero**, **quieres**, **quiere**, queremos. When ordering, **quisiera** (I would like) sounds more polite.",Quiero agua.,I want water.
-Verbs,decir,"to say, to tell",,"Irregular: **digo**, **dices**, **dice**, decimos. ¿Cómo **se dice**...? is the question to remember.",¿Cómo se dice «window»?,How do you say “window”?
-Verbs,saber,to know (facts),,Yo form: **sé** (with an accent). **Saber** + verb means “to know how to”: **sé** nadar.,No sé.,I don't know.
-Verbs,conocer,"to know (people, places)",,"Yo form: **conozco**. Use it for people, places and being familiar with something. For facts, use **saber**.",¿Conoces Madrid?,Do you know Madrid?
-Verbs,hablar,to speak,,"A regular -ar verb, a model for many others: hablo, hablas, habla, hablamos, habláis, hablan.",¿Hablas inglés?,Do you speak English?
-Verbs,comer,to eat,,"A regular -er verb. In Spain **la comida** is also lunch, the main meal, usually around 2 p.m.",Comemos a las dos.,We eat at two.
-Verbs,vivir,to live,,"A regular -ir verb: vivo, vives, vive, vivimos, vivís, viven.",Vivo en Toronto.,I live in Toronto.
-Verbs,ver,"to see, to watch",,Yo form: **veo**. **Nos vemos** (we'll see each other) is a very common way to say goodbye.,Nos vemos luego.,See you later.
-Verbs,dar,to give,,"Yo form: **doy**. Pronouns attach to commands: **dame** (give me), **deme** (formal).",Dame un minuto.,Give me a minute.
-Verbs,venir,to come,,"Irregular: **vengo**, **vienes**, **viene**, venimos. **Venir** means coming toward the speaker; going elsewhere is **ir**.",¿Vienes conmigo?,Are you coming with me?
-Verbs,necesitar,to need,,"Regular -ar verb. Followed directly by a noun or a verb: necesito **un taxi**, necesito **descansar**.",Necesito ayuda.,I need help.
-Verbs,gustar,to be pleasing (like),,"Works backwards from English: the thing you like is the subject. **Me gusta** el vino, **me gustan** los museos.",Me gusta el café.,I like coffee.
-Verbs,entender,to understand,,"Stem change e→ie: **entiendo**, **entiendes**. **No entiendo** and ¿**Me entiende**? are useful early on.",No te entiendo.,I don't understand you.
-Verbs,trabajar,to work,,Regular -ar verb. ¿En qué **trabajas**? means “What do you do for work?”,Trabajo desde casa.,I work from home.
-Questions,¿qué?,what?,,Question words always carry an accent. ¿**Qué** es esto? (What is this?). Before a noun it means “which”: ¿**Qué** museo?,¿Qué quieres?,What do you want?
-Questions,¿quién?,who?,,Plural **¿quiénes?** when you expect more than one person.,¿Quién es?,Who is it?
-Questions,¿dónde?,where?,,For location. For direction use **¿adónde?** (where to?) and for origin **¿de dónde?** (where from?).,¿Dónde vives?,Where do you live?
-Questions,¿cuándo?,when?,,Answer with **a las** + hour for times: ¿Cuándo abre? **A las** diez.,¿Cuándo llegas?,When do you arrive?
-Questions,¿por qué?,why?,,"Two words with an accent. The answer, **porque** (because), is one word without one.",¿Por qué no vienes?,Why aren't you coming?
-Questions,¿cómo?,how?,,"Said alone, ¿**Cómo**? is a polite “Sorry, what?” when you didn't catch something.",¿Cómo estás?,How are you?
-Questions,¿cuánto?,how much?,,"Agrees with what's counted: ¿**cuánta** agua?, ¿**cuántos** días? For prices: ¿Cuánto **es**? or ¿Cuánto **cuesta**?",¿Cuánto cuesta?,How much does it cost?
-Questions,¿cuál?,which?,,"Means “which one”. Before **es** you usually say ¿**Cuál** es tu nombre?, not ¿Qué es...?",¿Cuál prefieres?,Which do you prefer?
-Time,hoy,today,,**Hoy en día** means “nowadays”.,Hoy hace calor.,It's hot today.
-Time,mañana,tomorrow / morning,,"With **la** it's “the morning”; without, “tomorrow”. **Mañana por la mañana** = tomorrow morning.",Mañana por la mañana.,Tomorrow morning.
-Time,ayer,yesterday,,"**Anteayer** is the day before yesterday. Use the preterite with it: ayer **fui**, ayer **comí**.",Ayer fui al cine.,Yesterday I went to the movies.
-Time,siempre,always,,**Como siempre** = as always. Its opposite is **nunca**.,Siempre llega tarde.,He always arrives late.
-Time,nunca,never,,"Goes before the verb on its own, or after it with **no**: **nunca** como carne = **no** como carne **nunca**.",Nunca como carne.,I never eat meat.
-Time,después,"after, later",,Use **después de** before a noun or verb: **después de** la cena. **Antes** works the same way.,Después de comer.,After eating.
-Time,antes,before,,**Antes de** + infinitive: **antes de salir** (before leaving). Spanish uses the infinitive where English uses -ing.,Antes de salir.,Before leaving.
-Time,la semana,the week,,"**El fin de semana** = the weekend. Days of the week are not capitalised in Spanish: **lunes**, **martes**.",La semana que viene.,Next week.
-Time,el día,the day,,"Masculine even though it ends in -a. **Buenos días** until lunch, then **buenas tardes**, then **buenas noches**.",Buenos días.,Good morning.
-Time,la hora,"the hour, the time",,"For telling time: **es la una**, **son las dos**. A schedule is **el horario**.",¿Qué hora es?,What time is it?
-Time,todavía,"still, yet",,**Todavía no** = not yet. **Aún** means the same and is common too.,Todavía no.,Not yet.
-Time,ya,"already, now",,"A small, very common word: “already”, “now” or “that's it”. **¡Ya voy!** = I'm coming!",Ya está.,"That's it, done."
-People & things,la persona,person,,"Always feminine, even for a man: Juan es **una** buena persona.",Es una buena persona.,She's a good person.
-People & things,el amigo / la amiga,friend,,Many nouns for people switch -o to -a. Mixed groups use the masculine plural: **los amigos**.,Es mi amiga.,She's my friend.
-People & things,la familia,family,,Singular in Spanish even when it means many people: mi familia **es** grande.,Mi familia es grande.,My family is big.
-People & things,la casa,"house, home",,"**En casa** (at home) and **a casa** (home, as a destination) drop the article.",Estoy en casa.,I'm at home.
-People & things,el trabajo,"work, job",,Both your job and the place: voy **al trabajo**. **Al** is the contraction of **a + el**.,Tengo mucho trabajo.,I have a lot of work.
-People & things,el agua,water,,"Feminine, but takes **el** in the singular because it starts with a stressed a: **el** agua **fría**, **las** aguas.","Agua sin gas, por favor.","Still water, please."
-People & things,la comida,"food, meal",,"Means food, a meal, and in Spain specifically lunch.",La comida está lista.,Food's ready.
-People & things,el dinero,money,,Cash is **el efectivo**; a card is **la tarjeta**. ¿Aceptan tarjeta? = Do you take cards?,No tengo dinero.,I don't have money.
-People & things,la ciudad,city,,"Words ending in **-dad** are feminine and match English **-ty**: ciudad (city), universidad (university).",Es una ciudad bonita.,It's a pretty city.
-People & things,la calle,street,,"In addresses the street comes first: **Calle** Mayor, 5.",Vivo en esta calle.,I live on this street.
-People & things,el tiempo,time / weather,,Means both time and weather: ¿Qué **tiempo** hace? = What's the weather like? For clock time use **la hora**.,No tengo tiempo.,I don't have time.
-People & things,la cosa,thing,,A handy fallback when you don't know a word: **esa cosa** = that thing.,Una cosa más.,One more thing.
-Describing,grande,big,,Same form for masculine and feminine. Before a singular noun it shortens to **gran** and means “great”: un **gran** museo.,Una casa grande.,A big house.
-Describing,pequeño,small,,"Agrees: pequeño, pequeña, pequeños, pequeñas. **Chico** is a common alternative in Latin America.",Un perro pequeño.,A small dog.
-Describing,nuevo,new,,"Before the noun it can mean “another, different”: un **nuevo** coche (a different car, maybe used).",Tengo un móvil nuevo.,I have a new phone.
-Describing,viejo,old,,"For things it's neutral. For people, **mayor** is more polite: una persona **mayor**.",Un coche viejo.,An old car.
-Describing,fácil,easy,,Plural **fáciles**. The opposite is **difícil**.,Es muy fácil.,It's very easy.
-Describing,difícil,difficult,,Plural **difíciles**. Watch the accent: dee-FEE-seel.,El examen fue difícil.,The exam was difficult.
-Describing,mejor,"better, best",,The comparative of **bueno**. Never say “más bueno” for “better”. **Peor** means worse.,Es mejor así.,It's better this way.
-Describing,otro,"other, another",,"Never takes **un** in front: say **otro** café, not “un otro café”.","Otro café, por favor.","Another coffee, please."
-Describing,todo,"all, everything",,"Agrees: **todo** el día, **toda** la semana, **todos** los museos. **Todo bien** = all good.",Todo bien.,All good.
-Describing,mismo,same,,"**Lo mismo** = the same thing: Para mí, **lo mismo**. (The same for me.)",Al mismo tiempo.,At the same time.
-Connectors,y,and,,Becomes **e** before a word starting with an i sound: padres **e** hijos.,Pan y vino.,Bread and wine.
-Connectors,pero,but,,"After a negative, to correct something, use **sino**: no es vino **sino** agua.","Quiero, pero no puedo.","I want to, but I can't."
-Connectors,o,or,,Becomes **u** before a word starting with an o sound: siete **u** ocho.,¿Té o café?,Tea or coffee?
-Connectors,porque,because,,"One word, no accent, for “because”. The question “why?” is **¿por qué?**",Me voy porque es tarde.,I'm leaving because it's late.
-Connectors,si,if,,No accent when it means “if”. **Sí** with an accent means “yes”.,"Si quieres, vamos.","If you want, let's go."
-Connectors,entonces,"so, then",,"Also a filler, like English “so...”, to buy time while you think.","Entonces, ¿vienes?","So, are you coming?"
-Connectors,con,with,,"Merges with pronouns: **conmigo** (with me), **contigo** (with you).",Café con leche.,Coffee with milk.
-Connectors,sin,without,,"Very useful when ordering: **sin** hielo (no ice), **sin** cebolla (no onion).",Sin azúcar.,Without sugar.
-Connectors,para,"for, in order to",,"Purpose, destination and deadlines. **Por** covers cause, exchange and movement through. See the Grammar card.",Es para ti.,It's for you.
-Connectors,en,"in, on, at",,"Covers in, on and at: **en** la mesa (on the table), **en** casa (at home), **en** Madrid.",Estoy en la oficina.,I'm at the office.
-Connectors,aquí,here,,"Means “here, where I am”. **Acá** is common in Latin America.",Ven aquí.,Come here.
-Connectors,allí,there,,"Means “there”. **Ahí** is nearer (there, near you); **allá** is farther and vaguer.",Está allí.,It's over there.
+topic,spanish,english,rule,note,present,past,example_es,example_en
+Essentials,hola,hello,,"Works any time of day, formal or casual. The h is always silent in Spanish: say “OH-la”.",,,¡Hola! ¿Qué tal?,Hi! How's it going?
+Essentials,adiós,goodbye,,"A full goodbye. For “see you later”, people more often say **hasta luego** or **nos vemos**. In some countries **chao** is common.",,,"Adiós, hasta mañana.","Bye, see you tomorrow."
+Essentials,por favor,please,,Spanish speakers use it a little less than English speakers; a friendly tone does much of the work. Put it at the end of a request.,,,"Un café, por favor.","A coffee, please."
+Essentials,gracias,thank you,,"Add **muchas** to make it stronger: **muchas gracias**. To thank someone for something, use **por**: gracias **por** la cena.",,,Muchas gracias por todo.,Thanks so much for everything.
+Essentials,de nada,you're welcome,,"The standard reply to gracias. Also common: **no hay de qué** and, more formally, **a usted**.",,,—Gracias. —De nada.,Thanks. You're welcome.
+Essentials,perdón,sorry / excuse me,,"Use it to apologise or to get past someone. **Disculpe** is a polite way to get a stranger's attention, such as a waiter.",,,"Perdón, ¿dónde está el baño?","Excuse me, where's the bathroom?"
+Essentials,sí,yes,,"The accent matters: **sí** is “yes”, **si** without an accent is “if”.",,,"Sí, claro.","Yes, of course."
+Essentials,no,no / not,,Goes straight before the verb: **no hablo**. Spanish happily uses double negatives: **no** sé **nada**.,,,No entiendo.,I don't understand.
+Essentials,bueno,"good / well, okay",,"Also used alone as a filler, like “well” or “okay”. Before a masculine noun it shortens to **buen**: un **buen** día.",,,"Bueno, vamos.","Okay, let's go."
+Essentials,mucho,"a lot, much",,"As an adjective it agrees with the noun: **mucha** agua, **muchos** museos. As an adverb it never changes: me gusta **mucho**.",,,Te quiero mucho.,I love you a lot.
+Essentials,poco,"little, few",,**Poco** alone sounds negative (“not much”). **Un poco** is the positive “a little”: hablo **un poco**.,,,Hablo un poco de español.,I speak a little Spanish.
+Essentials,más,more,,"Written with an accent. Useful phrases: **más despacio** (slower), **algo más** (something else), **nada más** (nothing else).",,,"Más despacio, por favor.","Slower, please."
+Essentials,también,"also, too",,"Agrees with a positive statement. To agree with a negative one, use **tampoco**: “No como carne.” “Yo **tampoco**.”",,,Yo también.,Me too.
+Essentials,muy,very,,"Goes before adjectives and adverbs: **muy** bien. It never goes before **mucho**: say **muchísimo**, not “muy mucho”.",,,Está muy bien.,It's very good.
+Essentials,ahora,now,,"**Ahora mismo** means “right now”. In Mexico **ahorita** can mean “in a bit”, which may be quite a while.",,,Ahora no puedo.,I can't right now.
+Verbs,ser,"to be (identity, traits)",,"Irregular: soy, eres, es, somos, sois, son. Use it for who or what something is, origin, profession, time and events.",soy|eres|es|somos|sois|son,fui|fuiste|fue|fuimos|fuisteis|fueron,Soy de Canadá.,I'm from Canada.
+Verbs,estar,"to be (state, location)",,"Irregular yo form: **estoy**, estás, está, estamos, estáis, están. Use it for where things are and how they are right now.",estoy|estás|está|estamos|estáis|están,estuve|estuviste|estuvo|estuvimos|estuvisteis|estuvieron,Estoy cansado.,I'm tired.
+Verbs,tener,to have,,"Irregular: tengo, tienes, tiene, tenemos, tenéis, tienen. **Tener que** + verb means “to have to”: tengo que irme.",tengo|tienes|tiene|tenemos|tenéis|tienen,tuve|tuviste|tuvo|tuvimos|tuvisteis|tuvieron,Tengo dos hermanos.,I have two siblings.
+Verbs,hacer,"to do, to make",,"Yo form: **hago**. Also used for weather: **hace** calor, **hace** frío. **Hace** dos años means “two years ago”.",hago|haces|hace|hacemos|hacéis|hacen,hice|hiciste|hizo|hicimos|hicisteis|hicieron,¿Qué haces?,What are you doing?
+Verbs,ir,to go,,"Fully irregular: voy, vas, va, vamos, vais, van. Almost always followed by **a**: voy **a** Madrid. **Vamos** also means “let's go”.",voy|vas|va|vamos|vais|van,fui|fuiste|fue|fuimos|fuisteis|fueron,Voy al trabajo.,I'm going to work.
+Verbs,poder,"can, to be able",,"Stem change o→ue: **puedo**, **puedes**, **puede**, podemos. The easiest polite way to ask for something: ¿**Puede** repetir?",puedo|puedes|puede|podemos|podéis|pueden,pude|pudiste|pudo|pudimos|pudisteis|pudieron,¿Puedo pagar con tarjeta?,Can I pay by card?
+Verbs,querer,"to want, to love",,"Stem change e→ie: **quiero**, **quieres**, **quiere**, queremos. When ordering, **quisiera** (I would like) sounds more polite.",quiero|quieres|quiere|queremos|queréis|quieren,quise|quisiste|quiso|quisimos|quisisteis|quisieron,Quiero agua.,I want water.
+Verbs,decir,"to say, to tell",,"Irregular: **digo**, **dices**, **dice**, decimos. ¿Cómo **se dice**...? is the question to remember.",digo|dices|dice|decimos|decís|dicen,dije|dijiste|dijo|dijimos|dijisteis|dijeron,¿Cómo se dice «window»?,How do you say “window”?
+Verbs,saber,to know (facts),,Yo form: **sé** (with an accent). **Saber** + verb means “to know how to”: **sé** nadar.,sé|sabes|sabe|sabemos|sabéis|saben,supe|supiste|supo|supimos|supisteis|supieron,No sé.,I don't know.
+Verbs,conocer,"to know (people, places)",,"Yo form: **conozco**. Use it for people, places and being familiar with something. For facts, use **saber**.",conozco|conoces|conoce|conocemos|conocéis|conocen,conocí|conociste|conoció|conocimos|conocisteis|conocieron,¿Conoces Madrid?,Do you know Madrid?
+Verbs,hablar,to speak,,"A regular -ar verb, a model for many others: hablo, hablas, habla, hablamos, habláis, hablan.",hablo|hablas|habla|hablamos|habláis|hablan,hablé|hablaste|habló|hablamos|hablasteis|hablaron,¿Hablas inglés?,Do you speak English?
+Verbs,comer,to eat,,"A regular -er verb. In Spain **la comida** is also lunch, the main meal, usually around 2 p.m.",como|comes|come|comemos|coméis|comen,comí|comiste|comió|comimos|comisteis|comieron,Comemos a las dos.,We eat at two.
+Verbs,vivir,to live,,"A regular -ir verb: vivo, vives, vive, vivimos, vivís, viven.",vivo|vives|vive|vivimos|vivís|viven,viví|viviste|vivió|vivimos|vivisteis|vivieron,Vivo en Toronto.,I live in Toronto.
+Verbs,ver,"to see, to watch",,Yo form: **veo**. **Nos vemos** (we'll see each other) is a very common way to say goodbye.,veo|ves|ve|vemos|veis|ven,vi|viste|vio|vimos|visteis|vieron,Nos vemos luego.,See you later.
+Verbs,dar,to give,,"Yo form: **doy**. Pronouns attach to commands: **dame** (give me), **deme** (formal).",doy|das|da|damos|dais|dan,di|diste|dio|dimos|disteis|dieron,Dame un minuto.,Give me a minute.
+Verbs,venir,to come,,"Irregular: **vengo**, **vienes**, **viene**, venimos. **Venir** means coming toward the speaker; going elsewhere is **ir**.",vengo|vienes|viene|venimos|venís|vienen,vine|viniste|vino|vinimos|vinisteis|vinieron,¿Vienes conmigo?,Are you coming with me?
+Verbs,necesitar,to need,,"Regular -ar verb. Followed directly by a noun or a verb: necesito **un taxi**, necesito **descansar**.",necesito|necesitas|necesita|necesitamos|necesitáis|necesitan,necesité|necesitaste|necesitó|necesitamos|necesitasteis|necesitaron,Necesito ayuda.,I need help.
+Verbs,gustar,to be pleasing (like),,"Works backwards from English: the thing you like is the subject. **Me gusta** el vino, **me gustan** los museos.",me gusta|te gusta|le gusta|nos gusta|os gusta|les gusta,me gustó|te gustó|le gustó|nos gustó|os gustó|les gustó,Me gusta el café.,I like coffee.
+Verbs,entender,to understand,,"Stem change e→ie: **entiendo**, **entiendes**. **No entiendo** and ¿**Me entiende**? are useful early on.",entiendo|entiendes|entiende|entendemos|entendéis|entienden,entendí|entendiste|entendió|entendimos|entendisteis|entendieron,No te entiendo.,I don't understand you.
+Verbs,trabajar,to work,,Regular -ar verb. ¿En qué **trabajas**? means “What do you do for work?”,trabajo|trabajas|trabaja|trabajamos|trabajáis|trabajan,trabajé|trabajaste|trabajó|trabajamos|trabajasteis|trabajaron,Trabajo desde casa.,I work from home.
+Questions,¿qué?,what?,,Question words always carry an accent. ¿**Qué** es esto? (What is this?). Before a noun it means “which”: ¿**Qué** museo?,,,¿Qué quieres?,What do you want?
+Questions,¿quién?,who?,,Plural **¿quiénes?** when you expect more than one person.,,,¿Quién es?,Who is it?
+Questions,¿dónde?,where?,,For location. For direction use **¿adónde?** (where to?) and for origin **¿de dónde?** (where from?).,,,¿Dónde vives?,Where do you live?
+Questions,¿cuándo?,when?,,Answer with **a las** + hour for times: ¿Cuándo abre? **A las** diez.,,,¿Cuándo llegas?,When do you arrive?
+Questions,¿por qué?,why?,,"Two words with an accent. The answer, **porque** (because), is one word without one.",,,¿Por qué no vienes?,Why aren't you coming?
+Questions,¿cómo?,how?,,"Said alone, ¿**Cómo**? is a polite “Sorry, what?” when you didn't catch something.",,,¿Cómo estás?,How are you?
+Questions,¿cuánto?,how much?,,"Agrees with what's counted: ¿**cuánta** agua?, ¿**cuántos** días? For prices: ¿Cuánto **es**? or ¿Cuánto **cuesta**?",,,¿Cuánto cuesta?,How much does it cost?
+Questions,¿cuál?,which?,,"Means “which one”. Before **es** you usually say ¿**Cuál** es tu nombre?, not ¿Qué es...?",,,¿Cuál prefieres?,Which do you prefer?
+Time,hoy,today,,**Hoy en día** means “nowadays”.,,,Hoy hace calor.,It's hot today.
+Time,mañana,tomorrow / morning,,"With **la** it's “the morning”; without, “tomorrow”. **Mañana por la mañana** = tomorrow morning.",,,Mañana por la mañana.,Tomorrow morning.
+Time,ayer,yesterday,,"**Anteayer** is the day before yesterday. Use the preterite with it: ayer **fui**, ayer **comí**.",,,Ayer fui al cine.,Yesterday I went to the movies.
+Time,siempre,always,,**Como siempre** = as always. Its opposite is **nunca**.,,,Siempre llega tarde.,He always arrives late.
+Time,nunca,never,,"Goes before the verb on its own, or after it with **no**: **nunca** como carne = **no** como carne **nunca**.",,,Nunca como carne.,I never eat meat.
+Time,después,"after, later",,Use **después de** before a noun or verb: **después de** la cena. **Antes** works the same way.,,,Después de comer.,After eating.
+Time,antes,before,,**Antes de** + infinitive: **antes de salir** (before leaving). Spanish uses the infinitive where English uses -ing.,,,Antes de salir.,Before leaving.
+Time,la semana,the week,,"**El fin de semana** = the weekend. Days of the week are not capitalised in Spanish: **lunes**, **martes**.",,,La semana que viene.,Next week.
+Time,el día,the day,,"Masculine even though it ends in -a. **Buenos días** until lunch, then **buenas tardes**, then **buenas noches**.",,,Buenos días.,Good morning.
+Time,la hora,"the hour, the time",,"For telling time: **es la una**, **son las dos**. A schedule is **el horario**.",,,¿Qué hora es?,What time is it?
+Time,todavía,"still, yet",,**Todavía no** = not yet. **Aún** means the same and is common too.,,,Todavía no.,Not yet.
+Time,ya,"already, now",,"A small, very common word: “already”, “now” or “that's it”. **¡Ya voy!** = I'm coming!",,,Ya está.,"That's it, done."
+People & things,la persona,person,,"Always feminine, even for a man: Juan es **una** buena persona.",,,Es una buena persona.,She's a good person.
+People & things,el amigo / la amiga,friend,,Many nouns for people switch -o to -a. Mixed groups use the masculine plural: **los amigos**.,,,Es mi amiga.,She's my friend.
+People & things,la familia,family,,Singular in Spanish even when it means many people: mi familia **es** grande.,,,Mi familia es grande.,My family is big.
+People & things,la casa,"house, home",,"**En casa** (at home) and **a casa** (home, as a destination) drop the article.",,,Estoy en casa.,I'm at home.
+People & things,el trabajo,"work, job",,Both your job and the place: voy **al trabajo**. **Al** is the contraction of **a + el**.,,,Tengo mucho trabajo.,I have a lot of work.
+People & things,el agua,water,,"Feminine, but takes **el** in the singular because it starts with a stressed a: **el** agua **fría**, **las** aguas.",,,"Agua sin gas, por favor.","Still water, please."
+People & things,la comida,"food, meal",,"Means food, a meal, and in Spain specifically lunch.",,,La comida está lista.,Food's ready.
+People & things,el dinero,money,,Cash is **el efectivo**; a card is **la tarjeta**. ¿Aceptan tarjeta? = Do you take cards?,,,No tengo dinero.,I don't have money.
+People & things,la ciudad,city,,"Words ending in **-dad** are feminine and match English **-ty**: ciudad (city), universidad (university).",,,Es una ciudad bonita.,It's a pretty city.
+People & things,la calle,street,,"In addresses the street comes first: **Calle** Mayor, 5.",,,Vivo en esta calle.,I live on this street.
+People & things,el tiempo,time / weather,,Means both time and weather: ¿Qué **tiempo** hace? = What's the weather like? For clock time use **la hora**.,,,No tengo tiempo.,I don't have time.
+People & things,la cosa,thing,,A handy fallback when you don't know a word: **esa cosa** = that thing.,,,Una cosa más.,One more thing.
+Describing,grande,big,,Same form for masculine and feminine. Before a singular noun it shortens to **gran** and means “great”: un **gran** museo.,,,Una casa grande.,A big house.
+Describing,pequeño,small,,"Agrees: pequeño, pequeña, pequeños, pequeñas. **Chico** is a common alternative in Latin America.",,,Un perro pequeño.,A small dog.
+Describing,nuevo,new,,"Before the noun it can mean “another, different”: un **nuevo** coche (a different car, maybe used).",,,Tengo un móvil nuevo.,I have a new phone.
+Describing,viejo,old,,"For things it's neutral. For people, **mayor** is more polite: una persona **mayor**.",,,Un coche viejo.,An old car.
+Describing,fácil,easy,,Plural **fáciles**. The opposite is **difícil**.,,,Es muy fácil.,It's very easy.
+Describing,difícil,difficult,,Plural **difíciles**. Watch the accent: dee-FEE-seel.,,,El examen fue difícil.,The exam was difficult.
+Describing,mejor,"better, best",,The comparative of **bueno**. Never say “más bueno” for “better”. **Peor** means worse.,,,Es mejor así.,It's better this way.
+Describing,otro,"other, another",,"Never takes **un** in front: say **otro** café, not “un otro café”.",,,"Otro café, por favor.","Another coffee, please."
+Describing,todo,"all, everything",,"Agrees: **todo** el día, **toda** la semana, **todos** los museos. **Todo bien** = all good.",,,Todo bien.,All good.
+Describing,mismo,same,,"**Lo mismo** = the same thing: Para mí, **lo mismo**. (The same for me.)",,,Al mismo tiempo.,At the same time.
+Connectors,y,and,,Becomes **e** before a word starting with an i sound: padres **e** hijos.,,,Pan y vino.,Bread and wine.
+Connectors,pero,but,,"After a negative, to correct something, use **sino**: no es vino **sino** agua.",,,"Quiero, pero no puedo.","I want to, but I can't."
+Connectors,o,or,,Becomes **u** before a word starting with an o sound: siete **u** ocho.,,,¿Té o café?,Tea or coffee?
+Connectors,porque,because,,"One word, no accent, for “because”. The question “why?” is **¿por qué?**",,,Me voy porque es tarde.,I'm leaving because it's late.
+Connectors,si,if,,No accent when it means “if”. **Sí** with an accent means “yes”.,,,"Si quieres, vamos.","If you want, let's go."
+Connectors,entonces,"so, then",,"Also a filler, like English “so...”, to buy time while you think.",,,"Entonces, ¿vienes?","So, are you coming?"
+Connectors,con,with,,"Merges with pronouns: **conmigo** (with me), **contigo** (with you).",,,Café con leche.,Coffee with milk.
+Connectors,sin,without,,"Very useful when ordering: **sin** hielo (no ice), **sin** cebolla (no onion).",,,Sin azúcar.,Without sugar.
+Connectors,para,"for, in order to",,"Purpose, destination and deadlines. **Por** covers cause, exchange and movement through. See the Grammar card.",,,Es para ti.,It's for you.
+Connectors,en,"in, on, at",,"Covers in, on and at: **en** la mesa (on the table), **en** casa (at home), **en** Madrid.",,,Estoy en la oficina.,I'm at the office.
+Connectors,aquí,here,,"Means “here, where I am”. **Acá** is common in Latin America.",,,Ven aquí.,Come here.
+Connectors,allí,there,,"Means “there”. **Ahí** is nearer (there, near you); **allá** is farther and vaguer.",,,Está allí.,It's over there.
 Grammar,Ser vs estar,Two verbs for “to be”,"**Ser**: who or what something is, origin, time, traits.
-**Estar**: location, feelings, temporary states, -ando/-iendo.",Some adjectives change meaning: **es aburrido** (he's boring) vs **está aburrido** (he's bored); **es listo** (clever) vs **está listo** (ready).,"Soy alegre, pero hoy estoy triste.","I'm a cheerful person, but today I'm sad."
-Grammar,Gender & articles,"el, la, los, las","Nouns are masculine or feminine. Most -o words take **el**, most -a words take **la**. Plural: **los**, **las**. A, an: **un**, **una**.","Common exceptions: **el día**, **el mapa**, **el problema**, **la mano**, **la foto**. Learn each noun with its article.",El libro y la mesa.,The book and the table.
+**Estar**: location, feelings, temporary states, -ando/-iendo.",Some adjectives change meaning: **es aburrido** (he's boring) vs **está aburrido** (he's bored); **es listo** (clever) vs **está listo** (ready).,,,"Soy alegre, pero hoy estoy triste.","I'm a cheerful person, but today I'm sad."
+Grammar,Gender & articles,"el, la, los, las","Nouns are masculine or feminine. Most -o words take **el**, most -a words take **la**. Plural: **los**, **las**. A, an: **un**, **una**.","Common exceptions: **el día**, **el mapa**, **el problema**, **la mano**, **la foto**. Learn each noun with its article.",,,El libro y la mesa.,The book and the table.
 Grammar,Adjective agreement,Adjectives match the noun,"Adjectives usually come after the noun and match its gender and number.
-niño alto, niñas altas.","Adjectives ending in -e or a consonant don't change for gender: casa **grande**, museo **grande**.",Las casas blancas son bonitas.,The white houses are pretty.
-Grammar,Present tense -ar,"hablar: hablo, hablas, habla","yo -o, tú -as, él/ella/usted -a, nosotros -amos, vosotros -áis, ellos/ustedes -an.",Subject pronouns are usually dropped because the ending shows who: **hablo** already means “I speak”.,Hablamos español en casa.,We speak Spanish at home.
+niño alto, niñas altas.","Adjectives ending in -e or a consonant don't change for gender: casa **grande**, museo **grande**.",,,Las casas blancas son bonitas.,The white houses are pretty.
+Grammar,Present tense -ar,"hablar: hablo, hablas, habla","yo -o, tú -as, él/ella/usted -a, nosotros -amos, vosotros -áis, ellos/ustedes -an.",Subject pronouns are usually dropped because the ending shows who: **hablo** already means “I speak”.,,,Hablamos español en casa.,We speak Spanish at home.
 Grammar,Present tense -er / -ir,comer: como · vivir: vivo,"-er: -o, -es, -e, -emos, -éis, -en.
--ir: -o, -es, -e, -imos, -ís, -en.","The -er and -ir endings only differ in the nosotros and vosotros forms: com**emos**, viv**imos**.",Ella come y vive aquí.,She eats and lives here.
-Grammar,Stem changes,"e→ie, o→ue, e→i","In stressed forms the stem vowel changes: quiero, puedo, pido. Not in nosotros or vosotros: queremos, podemos.","A good way to remember: the change happens in the “boot” of the conjugation table, every form except nosotros and vosotros.","¿Puedes venir? Sí, puedo.","Can you come? Yes, I can."
-Grammar,Near future,ir a + infinitive,"The easiest way to talk about the future: a form of **ir**, then **a**, then the verb.",Much more common in speech than the future tense (estudiaré). **Vamos a** + verb also means “let's”.,Voy a estudiar esta noche.,I'm going to study tonight.
-Grammar,Present progressive,estar + -ando / -iendo,"For actions happening right now: hablando, comiendo, viviendo.",Use it less than in English: Spanish uses the plain present for plans. **Salgo mañana** = I'm leaving tomorrow.,Estoy trabajando.,I'm working.
-Grammar,Gustar,“It pleases me”,"The thing liked is the subject: **me gusta** + one thing, **me gustan** + several. me, te, le, nos, os, les.",**Encantar** (to love) and **interesar** work the same way: **me encantan** los museos.,Me gustan los perros.,I like dogs.
-Grammar,Hay,there is / there are,"One word for both, never changes. Past: **había** or **hubo**.","Use **hay** with **un/una** or no article, never **el/la**: ¿**Hay** wifi? ¿**Hay un** baño aquí? For where a specific thing is, use **está**: ¿Dónde **está el** baño?",Hay un problema.,There's a problem.
-Grammar,Tener expressions,"tener hambre, tener años","Spanish says “have” where English says “be”: tener hambre, sed, frío, calor, miedo, razón, prisa, X años.","Use **mucho/mucha**, not muy: **tengo mucha hambre**, **tengo mucho frío**.",Tengo treinta años.,I'm thirty years old.
-Grammar,Negation,no goes before the verb,"Put **no** before the verb. Double negatives are correct: no ... nada, no ... nunca, no ... nadie.",Negative words before the verb replace **no**: **nadie** viene = no viene **nadie**.,No veo a nadie.,I don't see anyone.
-Grammar,Object pronouns,"lo, la, le, me, te","Pronouns go before a conjugated verb, or attach to an infinitive or command.",Indirect (to whom) comes before direct (what): **me lo** das. **Le/les** becomes **se** before lo: **se lo** doy.,Lo veo. Quiero verlo.,I see it. I want to see it.
-Grammar,Reflexive verbs,"me levanto, te llamas","Action done to oneself: me, te, se, nos, os, se before the verb.","Many daily routines are reflexive: **despertarse**, **ducharse**, **vestirse**, **acostarse**.",Me llamo Ana. ¿Cómo te llamas?,My name is Ana. What's yours?
+-ir: -o, -es, -e, -imos, -ís, -en.","The -er and -ir endings only differ in the nosotros and vosotros forms: com**emos**, viv**imos**.",,,Ella come y vive aquí.,She eats and lives here.
+Grammar,Stem changes,"e→ie, o→ue, e→i","In stressed forms the stem vowel changes: quiero, puedo, pido. Not in nosotros or vosotros: queremos, podemos.","A good way to remember: the change happens in the “boot” of the conjugation table, every form except nosotros and vosotros.",,,"¿Puedes venir? Sí, puedo.","Can you come? Yes, I can."
+Grammar,Near future,ir a + infinitive,"The easiest way to talk about the future: a form of **ir**, then **a**, then the verb.",Much more common in speech than the future tense (estudiaré). **Vamos a** + verb also means “let's”.,,,Voy a estudiar esta noche.,I'm going to study tonight.
+Grammar,Present progressive,estar + -ando / -iendo,"For actions happening right now: hablando, comiendo, viviendo.",Use it less than in English: Spanish uses the plain present for plans. **Salgo mañana** = I'm leaving tomorrow.,,,Estoy trabajando.,I'm working.
+Grammar,Gustar,“It pleases me”,"The thing liked is the subject: **me gusta** + one thing, **me gustan** + several. me, te, le, nos, os, les.",**Encantar** (to love) and **interesar** work the same way: **me encantan** los museos.,,,Me gustan los perros.,I like dogs.
+Grammar,Hay,there is / there are,"One word for both, never changes. Past: **había** or **hubo**.","Use **hay** with **un/una** or no article, never **el/la**: ¿**Hay** wifi? ¿**Hay un** baño aquí? For where a specific thing is, use **está**: ¿Dónde **está el** baño?",,,Hay un problema.,There's a problem.
+Grammar,Tener expressions,"tener hambre, tener años","Spanish says “have” where English says “be”: tener hambre, sed, frío, calor, miedo, razón, prisa, X años.","Use **mucho/mucha**, not muy: **tengo mucha hambre**, **tengo mucho frío**.",,,Tengo treinta años.,I'm thirty years old.
+Grammar,Negation,no goes before the verb,"Put **no** before the verb. Double negatives are correct: no ... nada, no ... nunca, no ... nadie.",Negative words before the verb replace **no**: **nadie** viene = no viene **nadie**.,,,No veo a nadie.,I don't see anyone.
+Grammar,Object pronouns,"lo, la, le, me, te","Pronouns go before a conjugated verb, or attach to an infinitive or command.",Indirect (to whom) comes before direct (what): **me lo** das. **Le/les** becomes **se** before lo: **se lo** doy.,,,Lo veo. Quiero verlo.,I see it. I want to see it.
+Grammar,Reflexive verbs,"me levanto, te llamas","Action done to oneself: me, te, se, nos, os, se before the verb.","Many daily routines are reflexive: **despertarse**, **ducharse**, **vestirse**, **acostarse**.",,,Me llamo Ana. ¿Cómo te llamas?,My name is Ana. What's yours?
 Grammar,Por vs para,Two words for “for”,"**Por**: cause, through, exchange, duration.
-**Para**: purpose, destination, deadline, recipient.","Fixed phrases with **por**: **por favor**, **por ejemplo**, **por fin**, **por la mañana**.",Gracias por el regalo. Es para ti.,Thanks for the gift. It's for you.
+**Para**: purpose, destination, deadline, recipient.","Fixed phrases with **por**: **por favor**, **por ejemplo**, **por fin**, **por la mañana**.",,,Gracias por el regalo. Es para ti.,Thanks for the gift. It's for you.
 Grammar,Preterite,"Completed past: hablé, comí","-ar: -é, -aste, -ó, -amos, -asteis, -aron.
--er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron.","Use it for finished actions at a specific time: **ayer**, **el lunes**, **en 2019**.",Ayer comí paella.,Yesterday I ate paella.
+-er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron.","Use it for finished actions at a specific time: **ayer**, **el lunes**, **en 2019**.",,,Ayer comí paella.,Yesterday I ate paella.
 Grammar,Imperfect,"Ongoing past: hablaba, comía","Background, habits, descriptions in the past.
--ar: -aba. -er/-ir: -ía.","Only three irregular verbs: **ser** (era), **ir** (iba), **ver** (veía).","Cuando era niño, vivía en Lima.","When I was a kid, I lived in Lima."
-Grammar,Key irregulars,"fui, tuve, hice, dije","Preterite of ser and ir is the same: fui, fuiste, fue. Also tuve, hice, dije, pude, quise, vine, estuve.","These preterite forms have no written accents: **fui**, **fue**, **tuve**, **hizo**, **dijo**.",Fui a la playa y tuve suerte.,I went to the beach and got lucky.
-Grammar,Commands,¡Habla! ¡Come! ¡Ven!,"tú command = él form of the present: habla, come. Irregular: ven, ten, haz, di, ve, pon, sal, sé.","For **usted** (polite) use the subjunctive form: **hable**, **coma**, **venga**. Negative tú commands do too: **no hables**.",Ven aquí y siéntate.,Come here and sit down.
-Grammar,Subjunctive basics,quiero que + subjunctive,"After wishes, doubt, emotion and “que”. -ar verbs take -e, -er/-ir take -a.","Common triggers: **quiero que**, **espero que**, **es importante que**, **cuando** + future: **cuando llegues**.",Quiero que vengas.,I want you to come.
-Restaurant,una mesa para dos,a table for two,,Change the number as needed: **para cuatro**. Add **en la terraza** for an outdoor table.,¿Tienen una mesa para dos?,Do you have a table for two?
-Restaurant,la reserva,the reservation,,Also **la reservación** in much of Latin America. A **nombre de** + name = under the name of.,Tengo una reserva a nombre de García.,I have a reservation under García.
-Restaurant,la carta,the menu,,The full menu. **El menú** often means a fixed-price set menu. Ask for **la carta de vinos** for the wine list.,"¿Nos trae la carta, por favor?","Could you bring us the menu, please?"
-Restaurant,el menú del día,set menu of the day (usually lunch),,"A great-value fixed lunch in Spain: usually a starter, main, bread, a drink and dessert or coffee. Mostly on weekdays.",El menú del día incluye bebida y postre.,The set menu includes a drink and dessert.
-Restaurant,¿Qué me recomienda?,What do you recommend?,,"Formal **usted** form, right for a waiter. Use **nos** if you're in a group: ¿Qué **nos** recomienda?",¿Qué me recomienda de la casa?,What house specialty do you recommend?
-Restaurant,quisiera,I would like,,"A soft, polite “I would like”. **Me pone...** (Spain) and **Me da...** are common, perfectly polite alternatives.","Quisiera la sopa, por favor.","I'd like the soup, please."
-Restaurant,para mí,for me (when ordering),,Note the accent on **mí** (me). **Mi** without an accent means “my”.,"Para mí, el pescado.",The fish for me.
-Restaurant,de primero / de segundo,as a first course / as a main,,"Set menus come in courses: **primero** (starter), **segundo** (main) and **postre** (dessert).","De primero, gazpacho; de segundo, pollo.","Gazpacho to start, then chicken."
-Restaurant,el postre,dessert,,"Popular choices: **flan**, **arroz con leche** (rice pudding), **tarta de queso** (cheesecake).",¿Qué hay de postre?,What is there for dessert?
-Restaurant,soy alérgico / alérgica a,I'm allergic to,,"Use **alérgico** if you're a man, **alérgica** if you're a woman. **Los frutos secos** = nuts; **el marisco** = shellfish.",Soy alérgica a los frutos secos.,I'm allergic to nuts.
-Restaurant,vegetariano,vegetarian,,Vegan is **vegano**. Ask **¿Lleva carne?** (Does it contain meat?): ham and tuna turn up in salads.,¿Tienen platos vegetarianos?,Do you have vegetarian dishes?
-Restaurant,sin gluten,gluten-free,,"Also listen for **apto para celíacos** (suitable for coeliacs), which is common on Spanish menus.",¿Este plato es sin gluten?,Is this dish gluten-free?
-Restaurant,picante,spicy,,"Spanish food is rarely spicy; Mexican food often is. **No muy picante, por favor** = not too spicy, please.",¿Es muy picante?,Is it very spicy?
-Restaurant,¡Buen provecho!,Enjoy your meal!,,"Said to people who are eating, even strangers as you pass. Reply **gracias**.",¡Buen provecho a todos!,"Enjoy your meal, everyone!"
-Restaurant,¡Está riquísimo!,It's delicious!,,"**-ísimo** intensifies: rico → **riquísimo**. **Rico** for food means tasty, not wealthy.",La paella está riquísima.,The paella is delicious.
-Restaurant,para llevar,"to go, takeaway",,To eat in is **para tomar aquí** or **para comer aquí**.,"Dos cafés para llevar, por favor.","Two coffees to go, please."
-Restaurant,la cuenta,"the bill, the check",,"In Spain the waiter won't bring the bill until you ask. **La cuenta, por favor**, or make a writing gesture.","La cuenta, por favor.","The bill, please."
-Restaurant,la propina,the tip,,"In Spain tipping is small and optional: rounding up or about 5 to 10%. In Mexico and much of Latin America, 10 to 15% is expected.",¿La propina está incluida?,Is the tip included?
-Food & drink,las tapas,small shared plates,,**Ir de tapas** = to go bar-hopping for small plates. In parts of Spain a free tapa comes with each drink.,Vamos de tapas esta noche.,Let's go out for tapas tonight.
-Food & drink,la ración,a full plate to share,,"A full plate to share, bigger than a tapa. **Media ración** is a half plate.","Una ración de calamares, por favor.","A plate of squid, please."
-Food & drink,¿Me pone…?,"Could I have…? (ordering, Spain)",,"Spain's everyday way to order, literally “Will you put me...?”. It's polite there. In Latin America **¿Me da...?** is more common.",¿Me pone medio kilo de tomates?,Could I have half a kilo of tomatoes?
-Food & drink,probar,"to try, to taste",,Stem change o→ue: **pruebo**. Also means to try on clothes: **probarse**. ¿**Puedo probar**? = Can I try?,¿Puedo probarlo?,Can I taste it?
-Food & drink,el desayuno,breakfast,,The verb is **desayunar**. Spanish breakfast is often light: coffee and **tostada** (toast).,¿El desayuno está incluido?,Is breakfast included?
-Food & drink,la cena,dinner,,"In Spain dinner is late, often 9 to 10 p.m. The verb is **cenar**.",Aquí la cena es a las nueve.,Here dinner is at nine.
-Food & drink,el pan,bread,,"Usually served with the meal, sometimes at a small charge. **Pan con tomate** is a Catalan classic.",¿Nos trae más pan?,Could you bring us more bread?
-Food & drink,el queso,cheese,,"**Manchego** is Spain's best-known sheep's cheese. **Queso fresco** is a fresh, mild cheese common in Mexico.",Un plato de queso manchego.,A plate of Manchego cheese.
-Food & drink,el jamón,cured ham,,**Jamón serrano** is everyday cured ham; **jamón ibérico** is the prized one. Cooked ham is **jamón York** in Spain.,Una ración de jamón ibérico.,A plate of Iberian ham.
-Food & drink,el pescado,fish (as food),,Fish as food. A live fish in the water is **el pez**.,El pescado del día es merluza.,Today's fish is hake.
-Food & drink,el marisco,"seafood, shellfish",,"Shellfish and seafood: **gambas** (prawns), **mejillones** (mussels), **pulpo** (octopus), **calamares** (squid).",Me encanta el marisco.,I love seafood.
-Food & drink,la carne,meat,,**Carne de res** (Latin America) or **ternera** (Spain) is beef; **cerdo** is pork; **cordero** is lamb.,No como carne.,I don't eat meat.
-Food & drink,el pollo,chicken,,"**Asado** = roast. **Pechuga** is breast, **muslo** is thigh.",Pollo asado con patatas.,Roast chicken with potatoes.
-Food & drink,las verduras,vegetables,,"Common ones: **pimiento** (pepper), **berenjena** (aubergine), **espinacas** (spinach), **setas** (mushrooms).",Una sopa de verduras.,A vegetable soup.
-Food & drink,la fruta,fruit,,**Del tiempo** = in season. **Zumo** (Spain) or **jugo** (Latin America) de naranja = orange juice.,Fruta del tiempo.,Seasonal fruit.
-Food & drink,a la plancha,grilled (on a hot plate),,Cooked on a hot metal plate with a little oil: simple and very common. **Al horno** = baked or roasted.,Gambas a la plancha.,Grilled prawns.
-Food & drink,frito,fried,,"Agrees with the noun: pescado **frito**, patatas **fritas**. **Rebozado** = battered.",Pescado frito y una ensalada.,Fried fish and a salad.
-Food & drink,el aceite de oliva,olive oil,,Spain is the world's biggest producer. **Virgen extra** = extra virgin.,Pan con tomate y aceite de oliva.,Bread with tomato and olive oil.
-Food & drink,el vino tinto / blanco,red / white wine,,"Red wine is **tinto**, never “vino rojo”. Rosé is **rosado**. **Una copa** = a glass of wine.","Una copa de vino tinto, por favor.","A glass of red wine, please."
-Food & drink,la cerveza,beer,,**Sin alcohol** = alcohol-free. **Una clara** in Spain is beer with lemon soda.,Una cerveza bien fría.,A nice cold beer.
-Food & drink,una caña,a small draft beer (Spain),,"A small draught beer, about 200 ml, Spain's standard bar order. **Un tercio** is a 330 ml bottle.","Dos cañas, por favor.","Two small beers, please."
-Food & drink,un cortado,espresso with a dash of milk,,"Espresso “cut” with a little milk. **Un café solo** = espresso; **café con leche** = half coffee, half milk.","Un cortado y un té, por favor.","An espresso with milk and a tea, please."
-Food & drink,el mercado,market,,Covered food markets like Madrid's San Miguel or Barcelona's Boquería are good for tasting. Many close in the afternoon.,El mercado abre a las ocho.,The market opens at eight.
-Museums & art,el museo,museum,,Many big museums in Spain close on **lunes** (Monday). Check **el horario** before you go.,¿A qué hora abre el museo?,What time does the museum open?
-Museums & art,el horario,"opening hours, schedule",,Also used for train and bus timetables. **Horario de apertura** = opening hours.,¿Cuál es el horario del museo?,What are the museum's opening hours?
-Museums & art,abierto / cerrado,open / closed,,They agree with the noun: la tienda está **abierta**. Signs say **ABIERTO** and **CERRADO**.,El museo está cerrado los lunes.,The museum is closed on Mondays.
-Museums & art,la taquilla,ticket office,,The ticket desk. Also **boletería** in much of Latin America.,La taquilla está a la derecha.,The ticket office is on the right.
-Museums & art,la entrada,"ticket (for entry), entrance",,"A ticket to get in, and also “the entrance”. **La salida** = the exit. In some countries a starter on a menu is also **la entrada**.","Dos entradas, por favor.","Two tickets, please."
-Museums & art,gratis,free (no cost),,Doesn't change form. Many museums have free hours; ask ¿**Hay entrada gratuita** algún día?,La entrada es gratis los domingos por la tarde.,Entry is free on Sunday afternoons.
-Museums & art,el descuento,discount,,"Bring ID for discounts: **estudiante**, **jubilado** (retiree), **menor de 25 años** (under 25).",¿Hay descuento para estudiantes?,Is there a student discount?
-Museums & art,la visita guiada,guided tour,,**¿A qué hora empieza?** = What time does it start? **El guía / la guía** is the guide.,¿Hay visitas guiadas en inglés?,Are there guided tours in English?
-Museums & art,la audioguía,audio guide,,Often rented at the desk; you may be asked for **un documento** (ID) as a deposit.,"Una audioguía en inglés, por favor.","An audio guide in English, please."
-Museums & art,la exposición,exhibition,,**Permanente** = permanent collection; **temporal** = temporary exhibition.,Hay una exposición temporal de Goya.,There's a temporary Goya exhibition.
-Museums & art,la sala,gallery room,,Museum rooms are numbered: **Sala 12**. Also means living room at home.,¿En qué sala está Las Meninas?,Which room is Las Meninas in?
-Museums & art,el cuadro,painting,,"A framed painting. **La pintura** means painting as an art form, and also paint.",Es mi cuadro favorito.,It's my favorite painting.
-Museums & art,la obra,work (of art),,**Obra maestra** = masterpiece. **Una obra de** + artist = a work by.,Es una obra de Picasso.,It's a work by Picasso.
-Museums & art,el pintor / la pintora,painter,,"Other artists: **el escultor / la escultora** (sculptor), **el / la artista** (same word for both).",Frida Kahlo fue una pintora mexicana.,Frida Kahlo was a Mexican painter.
-Museums & art,la escultura,sculpture,,"Materials: **de mármol** (marble), **de bronce**, **de madera** (wood).",Una escultura de mármol.,A marble sculpture.
-Museums & art,el siglo,century,,"Centuries are often written in Roman numerals, **siglo XVII**, but read as cardinal numbers: **diecisiete**.",Es un cuadro del siglo diecisiete.,It's a seventeenth-century painting.
-Museums & art,se prohíbe,it's not allowed,,"Signs also say **prohibido**: **prohibido tocar** (do not touch), **prohibido comer**.",Se prohíbe hacer fotos con flash.,Flash photography is not allowed.
-Museums & art,el guardarropa,cloakroom,,Also **la consigna** for bag storage. Large bags and umbrellas often have to be left here.,Hay que dejar la mochila en el guardarropa.,You have to leave your backpack in the cloakroom.
-Museums & art,la catedral,cathedral,,"Styles: **románico** (Romanesque), **gótico** (Gothic), **barroco** (Baroque). Cover shoulders when visiting.",La catedral es gótica.,The cathedral is Gothic.
-Museums & art,el casco antiguo,old town,,Also **el centro histórico** or **la ciudad vieja**. Best explored on foot.,Paseamos por el casco antiguo.,We're strolling through the old town.
-Getting around,¿Dónde está…?,Where is…?,,"Use **están** for plural: ¿Dónde **están** los servicios? Start with **Perdone,...** to be polite.",¿Dónde está la estación de metro?,Where is the metro station?
-Getting around,a la derecha,to the right,,"**Derecha** = right. Don't confuse it with **derecho**, which in Latin America can mean “straight ahead”.",Gire a la derecha.,Turn right.
-Getting around,a la izquierda,to the left,,**Izquierda** = left. Gire **a la izquierda** = turn left.,El museo está a la izquierda.,The museum is on the left.
-Getting around,todo recto,straight ahead,,Spain. In Latin America you'll hear **derecho** or **todo derecho**.,Siga todo recto.,Go straight ahead.
-Getting around,cerca,"near, close",,**Cerca de** + place: **cerca del** museo. **Muy cerca** = very close.,¿Está cerca de aquí?,Is it near here?
-Getting around,lejos,far,,**Lejos de** + place. ¿**Se puede ir andando**? = Can you walk there?,No está lejos.,It's not far.
-Getting around,la estación,station,,"**Estación de tren**, **estación de metro**, **estación de autobuses** (bus station).",La estación de tren está en el centro.,The train station is downtown.
-Getting around,la parada,"stop (bus, tram)",,A bus or tram stop. **La próxima parada** = the next stop.,¿Dónde está la parada del autobús?,Where's the bus stop?
-Getting around,el billete,ticket (transport; boleto in Latin America),,Spain. **Boleto** in Latin America. **De ida** = one way; **de ida y vuelta** = return.,Un billete de ida y vuelta.,A round-trip ticket.
-Getting around,los servicios,restrooms,,"Also **el baño** (very common everywhere) and **los aseos** (Spain). Signs: **Caballeros** (men), **Señoras** (women).",¿Dónde están los servicios?,Where are the restrooms?
+-ar: -aba. -er/-ir: -ía.","Only three irregular verbs: **ser** (era), **ir** (iba), **ver** (veía).",,,"Cuando era niño, vivía en Lima.","When I was a kid, I lived in Lima."
+Grammar,Key irregulars,"fui, tuve, hice, dije","Preterite of ser and ir is the same: fui, fuiste, fue. Also tuve, hice, dije, pude, quise, vine, estuve.","These preterite forms have no written accents: **fui**, **fue**, **tuve**, **hizo**, **dijo**.",,,Fui a la playa y tuve suerte.,I went to the beach and got lucky.
+Grammar,Commands,¡Habla! ¡Come! ¡Ven!,"tú command = él form of the present: habla, come. Irregular: ven, ten, haz, di, ve, pon, sal, sé.","For **usted** (polite) use the subjunctive form: **hable**, **coma**, **venga**. Negative tú commands do too: **no hables**.",,,Ven aquí y siéntate.,Come here and sit down.
+Grammar,Subjunctive basics,quiero que + subjunctive,"After wishes, doubt, emotion and “que”. -ar verbs take -e, -er/-ir take -a.","Common triggers: **quiero que**, **espero que**, **es importante que**, **cuando** + future: **cuando llegues**.",,,Quiero que vengas.,I want you to come.
+Restaurant,una mesa para dos,a table for two,,Change the number as needed: **para cuatro**. Add **en la terraza** for an outdoor table.,,,¿Tienen una mesa para dos?,Do you have a table for two?
+Restaurant,la reserva,the reservation,,Also **la reservación** in much of Latin America. A **nombre de** + name = under the name of.,,,Tengo una reserva a nombre de García.,I have a reservation under García.
+Restaurant,la carta,the menu,,The full menu. **El menú** often means a fixed-price set menu. Ask for **la carta de vinos** for the wine list.,,,"¿Nos trae la carta, por favor?","Could you bring us the menu, please?"
+Restaurant,el menú del día,set menu of the day (usually lunch),,"A great-value fixed lunch in Spain: usually a starter, main, bread, a drink and dessert or coffee. Mostly on weekdays.",,,El menú del día incluye bebida y postre.,The set menu includes a drink and dessert.
+Restaurant,¿Qué me recomienda?,What do you recommend?,,"Formal **usted** form, right for a waiter. Use **nos** if you're in a group: ¿Qué **nos** recomienda?",,,¿Qué me recomienda de la casa?,What house specialty do you recommend?
+Restaurant,quisiera,I would like,,"A soft, polite “I would like”. **Me pone...** (Spain) and **Me da...** are common, perfectly polite alternatives.",,,"Quisiera la sopa, por favor.","I'd like the soup, please."
+Restaurant,para mí,for me (when ordering),,Note the accent on **mí** (me). **Mi** without an accent means “my”.,,,"Para mí, el pescado.",The fish for me.
+Restaurant,de primero / de segundo,as a first course / as a main,,"Set menus come in courses: **primero** (starter), **segundo** (main) and **postre** (dessert).",,,"De primero, gazpacho; de segundo, pollo.","Gazpacho to start, then chicken."
+Restaurant,el postre,dessert,,"Popular choices: **flan**, **arroz con leche** (rice pudding), **tarta de queso** (cheesecake).",,,¿Qué hay de postre?,What is there for dessert?
+Restaurant,soy alérgico / alérgica a,I'm allergic to,,"Use **alérgico** if you're a man, **alérgica** if you're a woman. **Los frutos secos** = nuts; **el marisco** = shellfish.",,,Soy alérgica a los frutos secos.,I'm allergic to nuts.
+Restaurant,vegetariano,vegetarian,,Vegan is **vegano**. Ask **¿Lleva carne?** (Does it contain meat?): ham and tuna turn up in salads.,,,¿Tienen platos vegetarianos?,Do you have vegetarian dishes?
+Restaurant,sin gluten,gluten-free,,"Also listen for **apto para celíacos** (suitable for coeliacs), which is common on Spanish menus.",,,¿Este plato es sin gluten?,Is this dish gluten-free?
+Restaurant,picante,spicy,,"Spanish food is rarely spicy; Mexican food often is. **No muy picante, por favor** = not too spicy, please.",,,¿Es muy picante?,Is it very spicy?
+Restaurant,¡Buen provecho!,Enjoy your meal!,,"Said to people who are eating, even strangers as you pass. Reply **gracias**.",,,¡Buen provecho a todos!,"Enjoy your meal, everyone!"
+Restaurant,¡Está riquísimo!,It's delicious!,,"**-ísimo** intensifies: rico → **riquísimo**. **Rico** for food means tasty, not wealthy.",,,La paella está riquísima.,The paella is delicious.
+Restaurant,para llevar,"to go, takeaway",,To eat in is **para tomar aquí** or **para comer aquí**.,,,"Dos cafés para llevar, por favor.","Two coffees to go, please."
+Restaurant,la cuenta,"the bill, the check",,"In Spain the waiter won't bring the bill until you ask. **La cuenta, por favor**, or make a writing gesture.",,,"La cuenta, por favor.","The bill, please."
+Restaurant,la propina,the tip,,"In Spain tipping is small and optional: rounding up or about 5 to 10%. In Mexico and much of Latin America, 10 to 15% is expected.",,,¿La propina está incluida?,Is the tip included?
+Food & drink,las tapas,small shared plates,,**Ir de tapas** = to go bar-hopping for small plates. In parts of Spain a free tapa comes with each drink.,,,Vamos de tapas esta noche.,Let's go out for tapas tonight.
+Food & drink,la ración,a full plate to share,,"A full plate to share, bigger than a tapa. **Media ración** is a half plate.",,,"Una ración de calamares, por favor.","A plate of squid, please."
+Food & drink,¿Me pone…?,"Could I have…? (ordering, Spain)",,"Spain's everyday way to order, literally “Will you put me...?”. It's polite there. In Latin America **¿Me da...?** is more common.",,,¿Me pone medio kilo de tomates?,Could I have half a kilo of tomatoes?
+Food & drink,probar,"to try, to taste",,Stem change o→ue: **pruebo**. Also means to try on clothes: **probarse**. ¿**Puedo probar**? = Can I try?,pruebo|pruebas|prueba|probamos|probáis|prueban,probé|probaste|probó|probamos|probasteis|probaron,¿Puedo probarlo?,Can I taste it?
+Food & drink,el desayuno,breakfast,,The verb is **desayunar**. Spanish breakfast is often light: coffee and **tostada** (toast).,,,¿El desayuno está incluido?,Is breakfast included?
+Food & drink,la cena,dinner,,"In Spain dinner is late, often 9 to 10 p.m. The verb is **cenar**.",,,Aquí la cena es a las nueve.,Here dinner is at nine.
+Food & drink,el pan,bread,,"Usually served with the meal, sometimes at a small charge. **Pan con tomate** is a Catalan classic.",,,¿Nos trae más pan?,Could you bring us more bread?
+Food & drink,el queso,cheese,,"**Manchego** is Spain's best-known sheep's cheese. **Queso fresco** is a fresh, mild cheese common in Mexico.",,,Un plato de queso manchego.,A plate of Manchego cheese.
+Food & drink,el jamón,cured ham,,**Jamón serrano** is everyday cured ham; **jamón ibérico** is the prized one. Cooked ham is **jamón York** in Spain.,,,Una ración de jamón ibérico.,A plate of Iberian ham.
+Food & drink,el pescado,fish (as food),,Fish as food. A live fish in the water is **el pez**.,,,El pescado del día es merluza.,Today's fish is hake.
+Food & drink,el marisco,"seafood, shellfish",,"Shellfish and seafood: **gambas** (prawns), **mejillones** (mussels), **pulpo** (octopus), **calamares** (squid).",,,Me encanta el marisco.,I love seafood.
+Food & drink,la carne,meat,,**Carne de res** (Latin America) or **ternera** (Spain) is beef; **cerdo** is pork; **cordero** is lamb.,,,No como carne.,I don't eat meat.
+Food & drink,el pollo,chicken,,"**Asado** = roast. **Pechuga** is breast, **muslo** is thigh.",,,Pollo asado con patatas.,Roast chicken with potatoes.
+Food & drink,las verduras,vegetables,,"Common ones: **pimiento** (pepper), **berenjena** (aubergine), **espinacas** (spinach), **setas** (mushrooms).",,,Una sopa de verduras.,A vegetable soup.
+Food & drink,la fruta,fruit,,**Del tiempo** = in season. **Zumo** (Spain) or **jugo** (Latin America) de naranja = orange juice.,,,Fruta del tiempo.,Seasonal fruit.
+Food & drink,a la plancha,grilled (on a hot plate),,Cooked on a hot metal plate with a little oil: simple and very common. **Al horno** = baked or roasted.,,,Gambas a la plancha.,Grilled prawns.
+Food & drink,frito,fried,,"Agrees with the noun: pescado **frito**, patatas **fritas**. **Rebozado** = battered.",,,Pescado frito y una ensalada.,Fried fish and a salad.
+Food & drink,el aceite de oliva,olive oil,,Spain is the world's biggest producer. **Virgen extra** = extra virgin.,,,Pan con tomate y aceite de oliva.,Bread with tomato and olive oil.
+Food & drink,el vino tinto / blanco,red / white wine,,"Red wine is **tinto**, never “vino rojo”. Rosé is **rosado**. **Una copa** = a glass of wine.",,,"Una copa de vino tinto, por favor.","A glass of red wine, please."
+Food & drink,la cerveza,beer,,**Sin alcohol** = alcohol-free. **Una clara** in Spain is beer with lemon soda.,,,Una cerveza bien fría.,A nice cold beer.
+Food & drink,una caña,a small draft beer (Spain),,"A small draught beer, about 200 ml, Spain's standard bar order. **Un tercio** is a 330 ml bottle.",,,"Dos cañas, por favor.","Two small beers, please."
+Food & drink,un cortado,espresso with a dash of milk,,"Espresso “cut” with a little milk. **Un café solo** = espresso; **café con leche** = half coffee, half milk.",,,"Un cortado y un té, por favor.","An espresso with milk and a tea, please."
+Food & drink,el mercado,market,,Covered food markets like Madrid's San Miguel or Barcelona's Boquería are good for tasting. Many close in the afternoon.,,,El mercado abre a las ocho.,The market opens at eight.
+Museums & art,el museo,museum,,Many big museums in Spain close on **lunes** (Monday). Check **el horario** before you go.,,,¿A qué hora abre el museo?,What time does the museum open?
+Museums & art,el horario,"opening hours, schedule",,Also used for train and bus timetables. **Horario de apertura** = opening hours.,,,¿Cuál es el horario del museo?,What are the museum's opening hours?
+Museums & art,abierto / cerrado,open / closed,,They agree with the noun: la tienda está **abierta**. Signs say **ABIERTO** and **CERRADO**.,,,El museo está cerrado los lunes.,The museum is closed on Mondays.
+Museums & art,la taquilla,ticket office,,The ticket desk. Also **boletería** in much of Latin America.,,,La taquilla está a la derecha.,The ticket office is on the right.
+Museums & art,la entrada,"ticket (for entry), entrance",,"A ticket to get in, and also “the entrance”. **La salida** = the exit. In some countries a starter on a menu is also **la entrada**.",,,"Dos entradas, por favor.","Two tickets, please."
+Museums & art,gratis,free (no cost),,Doesn't change form. Many museums have free hours; ask ¿**Hay entrada gratuita** algún día?,,,La entrada es gratis los domingos por la tarde.,Entry is free on Sunday afternoons.
+Museums & art,el descuento,discount,,"Bring ID for discounts: **estudiante**, **jubilado** (retiree), **menor de 25 años** (under 25).",,,¿Hay descuento para estudiantes?,Is there a student discount?
+Museums & art,la visita guiada,guided tour,,**¿A qué hora empieza?** = What time does it start? **El guía / la guía** is the guide.,,,¿Hay visitas guiadas en inglés?,Are there guided tours in English?
+Museums & art,la audioguía,audio guide,,Often rented at the desk; you may be asked for **un documento** (ID) as a deposit.,,,"Una audioguía en inglés, por favor.","An audio guide in English, please."
+Museums & art,la exposición,exhibition,,**Permanente** = permanent collection; **temporal** = temporary exhibition.,,,Hay una exposición temporal de Goya.,There's a temporary Goya exhibition.
+Museums & art,la sala,gallery room,,Museum rooms are numbered: **Sala 12**. Also means living room at home.,,,¿En qué sala está Las Meninas?,Which room is Las Meninas in?
+Museums & art,el cuadro,painting,,"A framed painting. **La pintura** means painting as an art form, and also paint.",,,Es mi cuadro favorito.,It's my favorite painting.
+Museums & art,la obra,work (of art),,**Obra maestra** = masterpiece. **Una obra de** + artist = a work by.,,,Es una obra de Picasso.,It's a work by Picasso.
+Museums & art,el pintor / la pintora,painter,,"Other artists: **el escultor / la escultora** (sculptor), **el / la artista** (same word for both).",,,Frida Kahlo fue una pintora mexicana.,Frida Kahlo was a Mexican painter.
+Museums & art,la escultura,sculpture,,"Materials: **de mármol** (marble), **de bronce**, **de madera** (wood).",,,Una escultura de mármol.,A marble sculpture.
+Museums & art,el siglo,century,,"Centuries are often written in Roman numerals, **siglo XVII**, but read as cardinal numbers: **diecisiete**.",,,Es un cuadro del siglo diecisiete.,It's a seventeenth-century painting.
+Museums & art,se prohíbe,it's not allowed,,"Signs also say **prohibido**: **prohibido tocar** (do not touch), **prohibido comer**.",,,Se prohíbe hacer fotos con flash.,Flash photography is not allowed.
+Museums & art,el guardarropa,cloakroom,,Also **la consigna** for bag storage. Large bags and umbrellas often have to be left here.,,,Hay que dejar la mochila en el guardarropa.,You have to leave your backpack in the cloakroom.
+Museums & art,la catedral,cathedral,,"Styles: **románico** (Romanesque), **gótico** (Gothic), **barroco** (Baroque). Cover shoulders when visiting.",,,La catedral es gótica.,The cathedral is Gothic.
+Museums & art,el casco antiguo,old town,,Also **el centro histórico** or **la ciudad vieja**. Best explored on foot.,,,Paseamos por el casco antiguo.,We're strolling through the old town.
+Getting around,¿Dónde está…?,Where is…?,,"Use **están** for plural: ¿Dónde **están** los servicios? Start with **Perdone,...** to be polite.",,,¿Dónde está la estación de metro?,Where is the metro station?
+Getting around,a la derecha,to the right,,"**Derecha** = right. Don't confuse it with **derecho**, which in Latin America can mean “straight ahead”.",,,Gire a la derecha.,Turn right.
+Getting around,a la izquierda,to the left,,**Izquierda** = left. Gire **a la izquierda** = turn left.,,,El museo está a la izquierda.,The museum is on the left.
+Getting around,todo recto,straight ahead,,Spain. In Latin America you'll hear **derecho** or **todo derecho**.,,,Siga todo recto.,Go straight ahead.
+Getting around,cerca,"near, close",,**Cerca de** + place: **cerca del** museo. **Muy cerca** = very close.,,,¿Está cerca de aquí?,Is it near here?
+Getting around,lejos,far,,**Lejos de** + place. ¿**Se puede ir andando**? = Can you walk there?,,,No está lejos.,It's not far.
+Getting around,la estación,station,,"**Estación de tren**, **estación de metro**, **estación de autobuses** (bus station).",,,La estación de tren está en el centro.,The train station is downtown.
+Getting around,la parada,"stop (bus, tram)",,A bus or tram stop. **La próxima parada** = the next stop.,,,¿Dónde está la parada del autobús?,Where's the bus stop?
+Getting around,el billete,ticket (transport; boleto in Latin America),,Spain. **Boleto** in Latin America. **De ida** = one way; **de ida y vuelta** = return.,,,Un billete de ida y vuelta.,A round-trip ticket.
+Getting around,los servicios,restrooms,,"Also **el baño** (very common everywhere) and **los aseos** (Spain). Signs: **Caballeros** (men), **Señoras** (women).",,,¿Dónde están los servicios?,Where are the restrooms?

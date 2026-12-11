@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish essentials flashcards</title>
-<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
+<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,15 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .ex p{margin:0}.ex i{color:var(--soft);font-style:normal;display:block;font-size:15px}
 .rule{margin-top:10px;font-size:15.5px;white-space:pre-line}
 .rule b,.tip b{color:var(--blue)}
+.conj{margin-top:12px}
+.ct{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.ct button[data-tense]{min-height:36px;padding:0 12px;border-radius:999px;background:light-dark(#eef3fd,#0e1d40);color:var(--ink);font-size:14px}
+.ct button[aria-pressed=true]{background:var(--blue);color:#fff}
+.ct .say{margin-left:auto;min-height:36px}
+.cg[hidden]{display:none}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cg button{min-height:44px;text-align:left;background:light-dark(#f5f7fc,#0e1d40);color:var(--ink);font-weight:600;padding:4px 10px;line-height:1.2;position:relative;z-index:2}
+.cg small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
 .tip{margin-top:12px;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#2b2614);font-size:15.5px}
 .say{background:var(--sun);color:#1b1300;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:2}
 .say.sm{min-height:44px;padding:0 12px;flex:none}
@@ -125,10 +134,11 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;
  const h=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(h.map((k,j)=>[k,(r[j]||'').trim()])))}
 fetch('cards.csv').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(start).catch(()=>{document.getElementById('front').innerHTML='<div class="big"><p class="sub">The cards could not be loaded. Reload the page to try again.</p></div>'});
 function start(text){
-const cards=parseCSV(text).filter(r=>r.spanish&&r.topic).map(r=>{const g=r.topic==='Grammar';return {id:(g?'g:':'w:')+r.spanish,t:r.topic,g:g?1:0,es:r.spanish,en:r.english,rule:r.rule,nt:r.note||'',xe:r.example_es,xn:r.example_en}});
+const cards=parseCSV(text).filter(r=>r.spanish&&r.topic).map(r=>{const g=r.topic==='Grammar';return {id:(g?'g:':'w:')+r.spanish,t:r.topic,g:g?1:0,es:r.spanish,en:r.english,rule:r.rule,nt:r.note||'',pr:r.present||'',pa:r.past||'',xe:r.example_es,xn:r.example_en}});
 let topics=['All',...new Set(cards.map(c=>c.t))];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('esfc:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('esfc:'+k,JSON.stringify(v))}catch{}}};
+const PR=['yo','tú','él/ella/usted','nosotros','vosotros','ellos/ustedes'];let tense='pr';
 let S=store.get('srs',{}),day=store.get('day',{d:'',n:0}),mode=store.get('mode','srs'),topic=store.get('topic','All'),dir=store.get('dir','es'),rate=store.get('rate',0.85),auto=store.get('auto',false),voiceName=store.get('voice','');
 let order=[],i=0,flipped=false;
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -225,11 +235,17 @@ function render(){
  $('pos').textContent=mode==='srs'?`${order.length-i} left`:`${i+1} / ${order.length}`;
  const s=st(c),status=!s?'New':s.r===0?'Learning':isDue(c)?'Due':'Next in '+fmt(s.due-now());
  const tag=`<div class="tag"><span>${esc(c.t)}</span><span>${c.ai?'Made by Claude · ':''}${esc(status)}</span></div>`;
+ const conj=c=>{
+  const T=[['pr','Present'],['pa','Past']].filter(([k])=>c[k]);if(!T.length)return '';
+  const k=T.some(([x])=>x===tense)?tense:T[0][0];
+  const grid=([x])=>{const forms=c[x].split('|'),say=forms.map((f,j)=>f.includes(' ')?f:PR[j].split('/')[0]+' '+f);
+   return `<div class="cg" data-k="${x}" data-all="${esc(say.join(', '))}"${x===k?'':' hidden'}>${forms.map((f,j)=>`<button data-say="${esc(say[j])}"><small>${PR[j]}</small>${esc(f)}</button>`).join('')}</div>`};
+  return `<div class="conj"><div class="ct">${T.map(([x,l])=>`<button data-tense="${x}" aria-pressed="${x===k}">${l}</button>`).join('')}<button class="say sm" data-all-btn aria-label="Hear all forms">${spk} All</button></div>${T.map(grid).join('')}</div>`};
  const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const sayBtn=(txt,lbl,cls='')=>`<button class="say ${cls}" data-say="${esc(txt)}" aria-label="${esc(lbl)}">${spk}${cls?'':' Hear it'}</button>`;
  const esSide=`${tag}<div class="big"><p class="word">${esc(c.es)}</p>${c.g?`<p class="sub">Grammar</p>`:''}<div>${sayBtn(c.es,'Hear '+c.es)}</div></div><p class="hint">Recall the meaning, then tap to check</p>`;
  const enSide=`${tag}<div class="big"><p class="word">${esc(c.en)}</p><p class="sub">Say it in Spanish, then flip</p></div><p class="hint">Tap to reveal</p>`;
- const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${c.xe?`<div class="ex">${sayBtn(c.xe,'Hear the example','sm')}<p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
+ const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${conj(c)}${c.xe?`<div class="ex">${sayBtn(c.xe,'Hear the example','sm')}<p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
  $('front').innerHTML=dir==='es'?esSide:enSide;
  $('back').innerHTML=full;
  const N=['Again','Hard','Good','Easy'];$('grades').innerHTML=[3,2,1,0].map((g,k)=>`<button class="g${g}" data-g="${g}" aria-keyshortcuts="${k+1}">${k+1} · ${N[g]}<small>${fmt(plan(c,g).due-now())}</small></button>`).join('');
@@ -252,7 +268,9 @@ function grade(g){
 }
 // events
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;store.set('topic',topic);build()};
-$('card').onclick=e=>{if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
+$('card').onclick=e=>{const tb=e.target.closest('[data-tense]');if(tb){e.stopPropagation();tense=tb.dataset.tense;const box=tb.closest('.conj');box.querySelectorAll('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',x===tb));box.querySelectorAll('.cg').forEach(g=>g.hidden=g.dataset.k!==tense);return}
+ const ab=e.target.closest('[data-all-btn]');if(ab){e.stopPropagation();const g=ab.closest('.conj').querySelector('.cg:not([hidden])');if(g)say(g.dataset.all,ab);return}
+ if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b)grade(+b.dataset.g)};
 $('mode').value=mode;$('mode').onchange=e=>{mode=e.target.value;store.set('mode',mode);build()};
@@ -275,8 +293,8 @@ const gen={ask:null,db:null,busy:false,tried:new Set(),
  add(list){let n=0;
   for(const r of list){const g=r.topic==='Grammar',id=(g?'g:':'w:')+r.spanish;
    if(cards.some(c=>c.id===id||c.es.toLowerCase()===r.spanish.toLowerCase()))continue;
-   cards.push({id,t:r.topic,g:g?1:0,ai:1,es:r.spanish,en:r.english,rule:r.rule||'',nt:r.note||'',xe:r.example_es||'',xn:r.example_en||''});n++}
-  if(n){topics=['All',...new Set(cards.map(c=>c.t))];store.set('extra',cards.filter(c=>c.ai).map(c=>({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,note:c.nt,example_es:c.xe,example_en:c.xn})))}
+   cards.push({id,t:r.topic,g:g?1:0,ai:1,es:r.spanish,en:r.english,rule:r.rule||'',nt:r.note||'',pr:r.present||'',pa:r.past||'',xe:r.example_es||'',xn:r.example_en||''});n++}
+  if(n){topics=['All',...new Set(cards.map(c=>c.t))];store.set('extra',cards.filter(c=>c.ai).map(c=>({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,note:c.nt,present:c.pr,past:c.pa,example_es:c.xe,example_en:c.xn})))}
   return n},
  refresh(){if(flipped)sync.pend=true;else build(true)},
  check(){if(mode!=='srs'||!this.ask||this.busy||this.tried.has(topic))return;
@@ -292,14 +310,16 @@ ${t==='Grammar'||t==='All'?'A Grammar card teaches one grammar point a traveller
 Choose the most useful, frequent items not yet covered. Use standard Spanish understood in Spain and Latin America; if a word is regional, say so in parentheses in "english". Examples are short (under 10 words), natural and correct, with accents and ¿ ¡ marks.
 Do not repeat or rephrase any of these existing cards: ${cards.map(c=>c.es).join('; ')}.
 Give every card a "note": one or two short sentences that help a learner use it, such as an irregular form, gender, a common mistake, a related word or a regional difference, with **double asterisks** around Spanish words.
-Reply with only a JSON array of objects with the keys topic, spanish, english, rule (empty string unless Grammar), note, example_es, example_en.`;
+For a card whose "spanish" is a verb in the infinitive, give "present" and "past" (preterite): six forms separated by | in the order yo, tú, él, nosotros, vosotros, ellos, without pronouns (for gustar-type verbs include the object pronoun, like me gusta). Otherwise leave them as empty strings.
+Reply with only a JSON array of objects with the keys topic, spanish, english, rule (empty string unless Grammar), note, present, past, example_es, example_en.`;
   try{
    const out=await this.ask.json(prompt,{modelTier:'default'});
    const s=(v,m)=>typeof v==='string'&&v.trim().length<=m?v.trim():'';
-   const ok=(Array.isArray(out)?out:[]).map(r=>({topic:t==='All'?s(r?.topic,40):t,spanish:s(r?.spanish,80),english:s(r?.english,160),rule:s(r?.rule,700),note:s(r?.note,400),example_es:s(r?.example_es,200),example_en:s(r?.example_en,200)}))
+   const six=v=>{const x=s(v,300).split('|').map(y=>y.trim());return x.length===6&&x.every(Boolean)?x.join('|'):''};
+   const ok=(Array.isArray(out)?out:[]).map(r=>({topic:t==='All'?s(r?.topic,40):t,spanish:s(r?.spanish,80),english:s(r?.english,160),rule:s(r?.rule,700),note:s(r?.note,400),present:six(r?.present),past:six(r?.past),example_es:s(r?.example_es,200),example_en:s(r?.example_en,200)}))
     .filter(r=>r.spanish&&r.english&&topicList.includes(r.topic));
    const n=this.add(ok);
-   if(n&&this.db)for(const c of cards.slice(-n))Promise.resolve(this.db.doc('extra/'+this.key(c.es)).set({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,note:c.nt,example_es:c.xe,example_en:c.xn,made:now()})).catch(()=>{});
+   if(n&&this.db)for(const c of cards.slice(-n))Promise.resolve(this.db.doc('extra/'+this.key(c.es)).set({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,note:c.nt,present:c.pr,past:c.pa,example_es:c.xe,example_en:c.xn,made:now()})).catch(()=>{});
    this.msg(n?`Claude added ${n} new cards. They're marked “Made by Claude”.`:'Claude had no new cards for this topic. Try another topic.');
    if(n)this.tried.delete(t);
   }catch(e){

@@ -22,6 +22,8 @@ https://claude.ai/artifact/Q9zzRGw9JWVgu66sby9kup
 | `english` | yes | Meaning. |
 | `rule` | no | Grammar explanation. `**word**` is shown in bold; line breaks are kept. |
 | `note` | no | Extra explanation on the back: usage, irregular forms, common mistakes, regional differences. `**word**` is bold. |
+| `present` | no | Verbs only: six present-tense forms separated by `\|`, in the order yo, tú, él, nosotros, vosotros, ellos, without pronouns. For gustar-type verbs include the object pronoun (`me gusta\|te gusta\|...`). |
+| `past` | no | Verbs only: the six preterite forms, same format. |
 | `example_es` | no | Example sentence, spoken with its own button. |
 | `example_en` | no | Translation of the example. |
 
