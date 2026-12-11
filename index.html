@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish essentials flashcards</title>
-<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
+<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -94,13 +94,13 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 <button class="nav" id="next" aria-label="Next card">Next →</button>
 </div>
 <div class="grades" id="grades" aria-label="How well did you remember it?"></div>
+<p class="pos" id="gen" aria-live="polite"></p>
 </div>
 <aside>
 <h3>Practice settings</h3>
 <div><div class="bar"><span id="bar"></span></div><p class="note" id="barTxt"></p></div>
 <p class="note">After flipping, grade how well you remembered. <b>Again</b> brings the card back in a minute; <b>Hard</b>, <b>Good</b> and <b>Easy</b> push it further out, and each correct review stretches the gap, following the forgetting curve.</p>
 <label for="mode">Study mode<select id="mode"><option value="srs">Spaced review (due cards first)</option><option value="browse">Browse every card</option></select></label>
-<label for="newMax">New cards per day<select id="newMax"><option>5</option><option>10</option><option>20</option><option>40</option><option value="999">No limit</option></select></label>
 <label for="dir">Front of card<select id="dir"><option value="es">Spanish first</option><option value="en">English first</option></select></label>
 <label for="voice">Voice<select id="voice"></select></label>
 <label for="rate">Speed <span id="rateV"></span><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.85"></label>
@@ -125,10 +125,10 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;
 fetch('cards.csv').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(start).catch(()=>{document.getElementById('front').innerHTML='<div class="big"><p class="sub">The cards could not be loaded. Reload the page to try again.</p></div>'});
 function start(text){
 const cards=parseCSV(text).filter(r=>r.spanish&&r.topic).map(r=>{const g=r.topic==='Grammar';return {id:(g?'g:':'w:')+r.spanish,t:r.topic,g:g?1:0,es:r.spanish,en:r.english,rule:r.rule,xe:r.example_es,xn:r.example_en}});
-const topics=['All',...new Set(cards.map(c=>c.t))];
+let topics=['All',...new Set(cards.map(c=>c.t))];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('esfc:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('esfc:'+k,JSON.stringify(v))}catch{}}};
-let S=store.get('srs',{}),day=store.get('day',{d:'',n:0}),mode=store.get('mode','srs'),newMax=store.get('newMax',20),topic=store.get('topic','All'),dir=store.get('dir','es'),rate=store.get('rate',0.85),auto=store.get('auto',false),voiceName=store.get('voice','');
+let S=store.get('srs',{}),day=store.get('day',{d:'',n:0}),mode=store.get('mode','srs'),topic=store.get('topic','All'),dir=store.get('dir','es'),rate=store.get('rate',0.85),auto=store.get('auto',false),voiceName=store.get('voice','');
 let order=[],i=0,flipped=false;
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -199,12 +199,13 @@ function build(keep){
  if(mode==='browse')order=list;
  else{
   const due=list.filter(isDue).sort((a,b)=>st(a).due-st(b).due);
-  const fresh=list.filter(c=>!st(c)).slice(0,Math.max(0,newMax-day.n));
+  const fresh=list.filter(c=>!st(c));
   order=[...due,...fresh];
  }
  i=keep&&cur?Math.max(0,order.indexOf(cur)):0;
  if(i>=order.length)i=0;
  render();
+ if(typeof gen!=='undefined')gen.check();
 }
 function render(){
  $('tabs').innerHTML=topics.map(t=>`<button aria-pressed="${t===topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
@@ -217,12 +218,12 @@ function render(){
  if(!c){
   const next=scope.filter(st).map(c=>st(c).due).sort((a,b)=>a-b)[0];
   const msg=next?`Next card is due in ${fmt(Math.max(0,next-now()))}.`:'';
-  $('front').innerHTML=`<div class="big"><p class="word">¡Muy bien!</p><p class="sub">Nothing due here right now. ${msg} Come back later, pick another topic, or switch to “Browse every card”.</p></div>`;
+  $('front').innerHTML=`<div class="big"><p class="word">¡Muy bien!</p><p class="sub">${gen.busy?'You’ve been through every card here. Claude is writing more for you…':`Nothing due here right now. ${msg} ${gen.ask?'Ask Claude for more cards, or come back later.':'Come back later, pick another topic, or switch to “Browse every card”.'}`}</p>${gen.ask&&!gen.busy?'<div><button class="say" id="more">Ask Claude for more cards</button></div>':''}</div>`;
   $('back').innerHTML='';$('pos').textContent='0 left';return;
  }
  $('pos').textContent=mode==='srs'?`${order.length-i} left`:`${i+1} / ${order.length}`;
  const s=st(c),status=!s?'New':s.r===0?'Learning':isDue(c)?'Due':'Next in '+fmt(s.due-now());
- const tag=`<div class="tag"><span>${esc(c.t)}</span><span>${esc(status)}</span></div>`;
+ const tag=`<div class="tag"><span>${esc(c.t)}</span><span>${c.ai?'Made by Claude · ':''}${esc(status)}</span></div>`;
  const sayBtn=(txt,lbl,cls='')=>`<button class="say ${cls}" data-say="${esc(txt)}" aria-label="${esc(lbl)}">${spk}${cls?'':' Hear it'}</button>`;
  const esSide=`${tag}<div class="big"><p class="word">${esc(c.es)}</p>${c.g?`<p class="sub">Grammar</p>`:''}<div>${sayBtn(c.es,'Hear '+c.es)}</div></div><p class="hint">Recall the meaning, then tap to check</p>`;
  const enSide=`${tag}<div class="big"><p class="word">${esc(c.en)}</p><p class="sub">Say it in Spanish, then flip</p></div><p class="hint">Tap to reveal</p>`;
@@ -245,14 +246,14 @@ function grade(g){
  else if(S[c.id].due-now()<20*MIN)order.push(c);
  if(i>=order.length)i=0;
  render();
+ gen.check();
 }
 // events
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;store.set('topic',topic);build()};
-$('card').onclick=e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
+$('card').onclick=e=>{if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 $('grades').onclick=e=>{const b=e.target.closest('[data-g]');if(b)grade(+b.dataset.g)};
 $('mode').value=mode;$('mode').onchange=e=>{mode=e.target.value;store.set('mode',mode);build()};
-$('newMax').value=String(newMax);$('newMax').onchange=e=>{newMax=+e.target.value;store.set('newMax',newMax);build()};
 $('dir').value=dir;$('dir').onchange=e=>{dir=e.target.value;store.set('dir',dir);render()};
 $('voice').onchange=e=>{voiceName=e.target.value;store.set('voice2',voiceName);say('Hola, ¿qué tal?')};
 const rv=()=>$('rateV').textContent=Math.round(rate*100)+'%';
@@ -265,6 +266,53 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))retu
  else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
  else if(e.key.toLowerCase()==='s'&&order[i])say(order[i].es);
  else if(flipped&&['1','2','3','4'].includes(e.key))grade(4-e.key)});
+// more cards from Claude when the deck runs out
+const gen={ask:null,db:null,busy:false,tried:new Set(),
+ key(s){let h=5381;for(const ch of s.toLowerCase())h=(h*33+ch.codePointAt(0))>>>0;return 'x'+h.toString(36)},
+ msg(t){$('gen').textContent=t},
+ add(list){let n=0;
+  for(const r of list){const g=r.topic==='Grammar',id=(g?'g:':'w:')+r.spanish;
+   if(cards.some(c=>c.id===id||c.es.toLowerCase()===r.spanish.toLowerCase()))continue;
+   cards.push({id,t:r.topic,g:g?1:0,ai:1,es:r.spanish,en:r.english,rule:r.rule||'',xe:r.example_es||'',xn:r.example_en||''});n++}
+  if(n){topics=['All',...new Set(cards.map(c=>c.t))];store.set('extra',cards.filter(c=>c.ai).map(c=>({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,example_es:c.xe,example_en:c.xn})))}
+  return n},
+ refresh(){if(flipped)sync.pend=true;else build(true)},
+ check(){if(mode!=='srs'||!this.ask||this.busy||this.tried.has(topic))return;
+  const left=cards.filter(c=>(topic==='All'||c.t===topic)&&!st(c)).length;
+  if(left<=3)this.run(topic)},
+ async run(t){
+  if(!this.ask||this.busy)return;this.busy=true;this.tried.add(t);
+  this.msg(`Claude is writing more ${t==='All'?'':t+' '}cards…`);if(!order[i])render();
+  const topicList=topics.filter(x=>x!=='All');
+  const prompt=`You write Spanish flashcards for an English-speaking adult who travels as a tourist and loves food and museums.
+Write 15 NEW cards ${t==='All'?`spread across these topics: ${topicList.join(', ')}. Set each card's "topic" to one of them exactly.`:`for the topic "${t}". Set each card's "topic" to "${t}".`}
+${t==='Grammar'||t==='All'?'A Grammar card teaches one grammar point a traveller needs: "spanish" is a short title, "english" a short gloss, "rule" one to three sentences, with **double asterisks** around key forms.':''}
+Choose the most useful, frequent items not yet covered. Use standard Spanish understood in Spain and Latin America; if a word is regional, say so in parentheses in "english". Examples are short (under 10 words), natural and correct, with accents and ¿ ¡ marks.
+Do not repeat or rephrase any of these existing cards: ${cards.map(c=>c.es).join('; ')}.
+Reply with only a JSON array of objects with the keys topic, spanish, english, rule (empty string unless Grammar), example_es, example_en.`;
+  try{
+   const out=await this.ask.json(prompt,{modelTier:'default'});
+   const s=(v,m)=>typeof v==='string'&&v.trim().length<=m?v.trim():'';
+   const ok=(Array.isArray(out)?out:[]).map(r=>({topic:t==='All'?s(r?.topic,40):t,spanish:s(r?.spanish,80),english:s(r?.english,160),rule:s(r?.rule,700),example_es:s(r?.example_es,200),example_en:s(r?.example_en,200)}))
+    .filter(r=>r.spanish&&r.english&&topicList.includes(r.topic));
+   const n=this.add(ok);
+   if(n&&this.db)for(const c of cards.slice(-n))Promise.resolve(this.db.doc('extra/'+this.key(c.es)).set({topic:c.t,spanish:c.es,english:c.en,rule:c.rule,example_es:c.xe,example_en:c.xn,made:now()})).catch(()=>{});
+   this.msg(n?`Claude added ${n} new cards. They're marked “Made by Claude”.`:'Claude had no new cards for this topic. Try another topic.');
+   if(n)this.tried.delete(t);
+  }catch(e){
+   if(e?.code==='not_granted'){this.ask=null;this.msg('')}
+   else this.msg(e?.code==='rate_limited'?'Claude is busy right now. Try again in a few minutes.':'Could not get new cards just now.');
+  }
+  this.busy=false;this.refresh();
+ }
+};
+gen.add(store.get('extra',[]));
+(async()=>{try{
+ const [a,db]=await Promise.all([window.claude?.use?.('sample'),window.claude?.use?.('db')]);
+ gen.ask=a||null;
+ if(db){gen.db=db;db.collection('extra').onSnapshot(snap=>{if(gen.add(snap.docs.map(d=>d.data()).filter(Boolean).map(r=>({...r,rule:r.rule||''}))))gen.refresh()},()=>{})}
+ if(gen.ask){if(!order[i])render();gen.check()}
+}catch{}})();
 build();
 // account sync: private per-person progress in the Claude db, browser copy as cache
 const sync={on:false,db:null,col:'',

@@ -31,6 +31,15 @@ Save as CSV (UTF-8) so accents survive.
 The artifact does not read this repository by itself. After changing the
 files, ask Claude to republish the artifact from `index.html` and `cards.csv`.
 
+## Cards written by Claude
+
+There is no daily limit on new cards. When 3 or fewer new cards are left in
+the topic you're studying, the app asks Claude for 15 more, and the empty
+screen also has an "Ask Claude for more cards" button. These cards are marked
+"Made by Claude" on the card. They are saved in the artifact's storage, not in
+this file: ask Claude to review them and merge the good ones into
+`cards.csv`.
+
 ## Progress
 
 Review progress is not stored here. It lives in the artifact's private
