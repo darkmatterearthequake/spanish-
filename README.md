@@ -49,7 +49,12 @@ Cards have a **Say it** button. Your speech is turned into text, compared
 with the card's word, example sentence or verb forms, and scored as a %
 match. When it isn't an exact match, Claude suggests what probably went
 wrong. Claude sees only the transcript, never the audio, so this checks
-whether you were understood, not your accent. It works in Chromium browsers
+whether you were understood, not your accent.
+
+Verb cards also have **Say all** in the conjugation table: recite all six
+forms of the tense shown (yo tengo, tú tienes, ...). It keeps listening
+until 4 seconds of quiet (up to a minute) or until you tap Stop, then marks
+each form ✓ or ✗ and asks Claude about the missed ones. It works in Chromium browsers
 (Chrome, Edge) and the Claude desktop app's main window.
 
 ## Progress

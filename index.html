@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish essentials flashcards</title>
-<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, a Say it button checks your speech against the card with feedback from Claude, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
+<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, Say it and Say all buttons check your speech, including a whole conjugation, against the card with feedback from Claude, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,8 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .ct{display:flex;gap:6px;align-items:center;margin-bottom:8px}
 .ct button[data-tense]{min-height:36px;padding:0 12px;border-radius:999px;background:light-dark(#eef3fd,#0e1d40);color:var(--ink);font-size:14px}
 .ct button[aria-pressed=true]{background:var(--blue);color:#fff}
-.ct .say{margin-left:auto;min-height:36px}
+.ct .say{margin-left:auto;min-height:36px}.ct .mic{min-height:36px;padding:0 12px}
+.rs{margin-top:8px}.rs div{border-radius:10px;padding:4px 10px;font-weight:600;line-height:1.25}.rs .ok{background:light-dark(#d7f5df,#123d22)}.rs .no{background:light-dark(#ffd9d0,#4a1c12)}
 .cg[hidden]{display:none}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .cg button{min-height:44px;text-align:left;background:light-dark(#f5f7fc,#0e1d40);color:var(--ink);font-weight:600;padding:4px 10px;line-height:1.2;position:relative;z-index:2}
@@ -255,7 +256,7 @@ function render(){
   const k=T.some(([x])=>x===tense)?tense:T[0][0];
   const grid=([x])=>{const forms=c[x].split('|'),say=forms.map((f,j)=>f.includes(' ')?f:PR[j].split('/')[0]+' '+f);
    return `<div class="cg" data-k="${x}" data-all="${esc(say.join(', '))}"${x===k?'':' hidden'}>${forms.map((f,j)=>`<button data-say="${esc(say[j])}"><small>${PR[j]}</small>${esc(f)}</button>`).join('')}</div>`};
-  return `<div class="conj"><div class="ct">${T.map(([x,l])=>`<button data-tense="${x}" aria-pressed="${x===k}">${l}</button>`).join('')}<button class="say sm" data-all-btn aria-label="Hear all forms">${spk} All</button></div>${T.map(grid).join('')}</div>`};
+  return `<div class="conj"><div class="ct">${T.map(([x,l])=>`<button data-tense="${x}" aria-pressed="${x===k}">${l}</button>`).join('')}<button class="say sm" data-all-btn aria-label="Hear all forms">${spk} All</button>${typeof talk!=='undefined'&&talk.d?`<button class="mic sm" data-mic="block" aria-label="Say all six forms and check">${mic}<span>${talk.on?' Stop':' Say all'}</span></button>`:''}</div>${T.map(grid).join('')}</div>`};
  const micBtn=()=>typeof talk!=='undefined'&&talk.d?`<button class="mic${talk.on?' on':''}" data-mic aria-label="Say it aloud and check">${mic}<span>${talk.on?' Stop':' Say it'}</span></button>`:'';
  const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const sayBtn=(txt,lbl,cls='')=>`<button class="say ${cls}" data-say="${esc(txt)}" aria-label="${esc(lbl)}">${spk}${cls?'':' Hear it'}</button>`;
@@ -284,7 +285,7 @@ function grade(g){
 }
 // events
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;store.set('topic',topic);build()};
-$('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=e.target.closest('[data-mic]');if(mb){e.stopPropagation();talk.start(order[i]);return}
+$('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=e.target.closest('[data-mic]');if(mb){e.stopPropagation();if(mb.dataset.mic==='block'){const g=mb.closest('.conj').querySelector('.cg:not([hidden])');talk.start(order[i],'block',g?.dataset.k||'pr')}else talk.start(order[i]);return}
  const tb=e.target.closest('[data-tense]');if(tb){e.stopPropagation();tense=tb.dataset.tense;const box=tb.closest('.conj');box.querySelectorAll('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',x===tb));box.querySelectorAll('.cg').forEach(g=>g.hidden=g.dataset.k!==tense);return}
  const ab=e.target.closest('[data-all-btn]');if(ab){e.stopPropagation();const g=ab.closest('.conj').querySelector('.cg:not([hidden])');if(g)say(g.dataset.all,ab);return}
  if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
@@ -358,26 +359,49 @@ gen.add(store.get('extra',[]));
  if(gen.ask){if(!order[i])render();gen.check()}
 }catch{}})();
 // speaking check: dictation turns speech into text, the page compares it with the card, Claude comments
-const talk={d:null,on:false,card:null,heard:'',timer:0,
+const talk={d:null,on:false,card:null,heard:'',timer:0,quietT:0,mode:'one',tk:'pr',
  norm:t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(),
  sim(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;let p=[...Array(n+1).keys()];
   for(let x=1;x<=m;x++){const q=[x];for(let y=1;y<=n;y++)q[y]=Math.min(p[y]+1,q[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));p=q}
   return 1-p[n]/Math.max(m,n)},
  box(h){const el=$('speak');el.hidden=!h;el.innerHTML=h||''},
- mics(){document.querySelectorAll('[data-mic]').forEach(b=>{b.classList.toggle('on',this.on);b.lastChild.textContent=this.on?' Stop':' Say it'})},
- start(c){
+ mics(){document.querySelectorAll('[data-mic]').forEach(b=>{b.classList.toggle('on',this.on);b.lastChild.textContent=this.on?' Stop':b.dataset.mic==='block'?' Say all':' Say it'})},
+ stopNow(){if(this.on)Promise.resolve(this.d.stop()).catch(()=>{})},
+ quiet(ms){clearTimeout(this.quietT);this.quietT=setTimeout(()=>this.stopNow(),ms)},
+ start(c,mode='one',tk='pr'){
   if(!this.d||!c)return;
-  if(this.on){Promise.resolve(this.d.stop()).catch(()=>{});return}
-  this.card=c;this.heard='';
+  if(this.on){this.stopNow();return}
+  this.card=c;this.heard='';this.mode=mode;this.tk=tk;
   Promise.resolve(this.d.start()).catch(e=>{
    if(e?.code==='not_granted'){this.d=null;this.box('<p>Speech input is turned off, so the Say it button is hidden.</p>');quiet=true;render();quiet=false;$('speak').hidden=false;$('speak').innerHTML='<p>Speech input is turned off, so the Say it button is hidden.</p>'}
    else this.box('<p>The microphone could not start. Tap Say it to try again.</p>')});
-  this.box('<p class="lbl">Listening… say the word or the example sentence.</p><p class="said" id="live"></p>');
-  clearTimeout(this.timer);this.timer=setTimeout(()=>{if(this.on)Promise.resolve(this.d.stop()).catch(()=>{})},10000);
+  const blk=mode==='block';
+  this.box(`<p class="lbl">${blk?`Listening… say all six ${tk==='pa'?'past':'present'} forms with their pronouns, yo to ellos. Stops after 4 seconds of quiet, or tap Stop.`:'Listening… say the word or the example sentence.'}</p><p class="said" id="live"></p>`);
+  clearTimeout(this.timer);this.timer=setTimeout(()=>this.stopNow(),blk?60000:15000);
+  this.quiet(blk?8000:6000);
+ },
+ async checkBlock(c,heard){
+  const forms=c[this.tk].split('|'),h=' '+this.norm(heard)+' ';
+  const hit=forms.map(f=>h.includes(' '+this.norm(f)+' '));
+  const n=hit.filter(Boolean).length,name=this.tk==='pa'?'past':'present';
+  this.box(`<p class="lbl">It heard</p><p class="said">“${esc(heard)}”</p><div class="cg rs">${forms.map((f,j)=>`<div class="${hit[j]?'ok':'no'}"><small>${PR[j]}</small>${hit[j]?'✓':'✗'} ${esc(f)}</div>`).join('')}</div><div class="mt"><span style="width:${Math.round(n/6*100)}%"></span></div><p class="lbl">${n} of 6 ${name} forms of ${esc(c.es)} recognised</p><p id="fb"></p>`);
+  const fb=$('fb');
+  if(n===6){fb.textContent='¡Perfecto! Every form came through.';return}
+  if(!gen.ask){fb.textContent='Listen to the missed forms with the All button, then try again.';return}
+  fb.textContent='Claude is comparing…';
+  try{
+   const r=await gen.ask(`A learner of Spanish recited the ${name} tense (${this.tk==='pa'?'preterite':'present'}) of "${c.es}" aloud, with pronouns, from yo to ellos. A speech-to-text tool, which may have assumed English, transcribed it.
+Expected forms in order (yo, tú, él, nosotros, vosotros, ellos): ${forms.join(', ')}
+Transcript: "${heard}"
+Not found in the transcript: ${forms.filter((f,j)=>!hit[j]).join(', ')}
+You only see the transcript, not the audio. For the missed forms, infer the likely cause: a wrong ending or wrong form (say which form they seem to have used), a pronunciation problem (stress on the right syllable, vowel quality, r vs rr, final s; b and v sound alike, so never blame that), a skipped form, or the transcriber hearing English. Ignore accent marks, capitals and punctuation. Reply in English in two to four short, specific, encouraging sentences, no preamble.`,{modelTier:'quick'});
+   fb.textContent=(r?.text||'').trim()||'No feedback this time.';
+  }catch(e){fb.textContent=e?.code==='rate_limited'?'Claude is busy. Try again in a minute.':'Feedback is unavailable right now.'}
  },
  async check(){
   const c=this.card,heard=this.heard.trim();if(!c)return;
   if(!heard){this.box('<p>I didn’t catch anything. Tap Say it and speak right after.</p>');return}
+  if(this.mode==='block'&&c[this.tk])return this.checkBlock(c,heard);
   const forms=[c.pr,c.pa].filter(Boolean).flatMap(f=>f.split('|').map((x,j)=>x.includes(' ')?x:PR[j].split('/')[0]+' '+x));
   const targets=[c.es,c.xe,...forms].filter(Boolean),h=this.norm(heard);
   let best=targets[0],score=0;for(const t of targets){const v=this.sim(h,this.norm(t));if(v>score){score=v;best=t}}
@@ -398,9 +422,9 @@ You only see the transcript, not the audio. Infer the most likely cause of each 
 };
 (async()=>{try{
  const d=await window.claude?.use?.('dictation');if(!d)return;talk.d=d;
- d.onPartial(({text})=>{const l=$('live');if(l)l.textContent=(talk.heard+' '+text).trim()});
- d.onFinal(({text})=>{talk.heard=(talk.heard+' '+text).trim();const l=$('live');if(l)l.textContent=talk.heard;Promise.resolve(d.stop()).catch(()=>{})});
- d.onState(({state})=>{const was=talk.on;talk.on=state==='listening';talk.mics();if(was&&!talk.on){clearTimeout(talk.timer);talk.check()}});
+ d.onPartial(({text})=>{const l=$('live');if(l)l.textContent=(talk.heard+' '+text).trim();talk.quiet(talk.mode==='block'?4000:2000)});
+ d.onFinal(({text})=>{talk.heard=(talk.heard+' '+text).trim();const l=$('live');if(l)l.textContent=talk.heard;talk.quiet(talk.mode==='block'?4000:1500)});
+ d.onState(({state})=>{const was=talk.on;talk.on=state==='listening';talk.mics();if(was&&!talk.on){clearTimeout(talk.timer);clearTimeout(talk.quietT);talk.check()}});
  if(order[i]){quiet=true;render();quiet=false;if(flipped){$('card').classList.add('flip');$('grades').hidden=false}}
 }catch{}})();
 build();
