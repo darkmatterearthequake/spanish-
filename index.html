@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spanish essentials flashcards</title>
-<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
+<meta name="claude:search" content="Flashcards for the most useful Spanish words and core grammar, with a speak button that reads each word and example aloud in a Claude voice or a Spanish browser voice. Flip a card, grade it from easy to hard with keys 1 to 4, and a spaced repetition schedule based on the forgetting curve decides when it returns; progress is saved privately to the viewer's account, verb cards have present and past conjugations you can tap to hear, a Say it button checks your speech against the card with feedback from Claude, and when the deck runs out Claude writes more cards. Styled like blue and white Spanish azulejo tiles with a saffron accent. Similar to Anki or Quizlet decks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,13 @@ button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid 
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .cg button{min-height:44px;text-align:left;background:light-dark(#f5f7fc,#0e1d40);color:var(--ink);font-weight:600;padding:4px 10px;line-height:1.2;position:relative;z-index:2}
 .cg small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mic{background:var(--blue);color:light-dark(#fff,#0b1d45);display:inline-flex;align-items:center;gap:6px;position:relative;z-index:2}
+.mic svg{width:20px;height:20px}.mic.on{background:#d62839;color:#fff}
+.speak{margin-top:14px;background:var(--tile);border-radius:16px;padding:14px 16px}.speak p{margin:0}
+.speak .lbl{font-size:13px;color:var(--soft);margin-top:6px}.speak .said{font-size:18px;font-weight:600}
+.mt{height:8px;border-radius:6px;background:light-dark(#eef3fd,#0e1d40);margin-top:10px;overflow:hidden}.mt span{display:block;height:100%;background:var(--sun)}
+#fb{margin-top:10px}
 .tip{margin-top:12px;padding:10px 12px;border-radius:12px;background:light-dark(#fff4d6,#2b2614);font-size:15.5px}
 .say{background:var(--sun);color:#1b1300;display:inline-flex;align-items:center;gap:8px;position:relative;z-index:2}
 .say.sm{min-height:44px;padding:0 12px;flex:none}
@@ -97,6 +104,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 <div class="face front" id="front"><div class="big"><p class="sub">Loading cards…</p></div></div>
 <div class="face back" id="back"></div>
 </div></div>
+<div class="speak" id="speak" hidden aria-live="polite"></div>
 <div class="row">
 <button class="nav" id="prev" aria-label="Previous card">← Prev</button>
 <span class="pos grow" id="pos"></span>
@@ -138,6 +146,8 @@ const cards=parseCSV(text).filter(r=>r.spanish&&r.topic).map(r=>{const g=r.topic
 let topics=['All',...new Set(cards.map(c=>c.t))];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('esfc:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('esfc:'+k,JSON.stringify(v))}catch{}}};
+let quiet=false;
+const mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const PR=['yo','tú','él/ella/usted','nosotros','vosotros','ellos/ustedes'];let tense='pr';
 let S=store.get('srs',{}),day=store.get('day',{d:'',n:0}),mode=store.get('mode','srs'),topic=store.get('topic','All'),dir=store.get('dir','es'),rate=store.get('rate',0.85),auto=store.get('auto',false),voiceName=store.get('voice','');
 let order=[],i=0,flipped=false;
@@ -225,6 +235,7 @@ function render(){
  $('bar').style.width=(scope.length?k/scope.length*100:0)+'%';
  $('barTxt').textContent=`${k} of ${scope.length} learned in ${topic==='All'?'all topics':topic} · ${day.n} new today`;
  flipped=false;$('card').classList.remove('flip');$('grades').hidden=true;
+ if(!quiet&&typeof talk!=='undefined'&&!talk.on&&talk.card!==order[i])talk.box('');
  const c=order[i];
  if(!c){
   const next=scope.filter(st).map(c=>st(c).due).sort((a,b)=>a-b)[0];
@@ -241,15 +252,16 @@ function render(){
   const grid=([x])=>{const forms=c[x].split('|'),say=forms.map((f,j)=>f.includes(' ')?f:PR[j].split('/')[0]+' '+f);
    return `<div class="cg" data-k="${x}" data-all="${esc(say.join(', '))}"${x===k?'':' hidden'}>${forms.map((f,j)=>`<button data-say="${esc(say[j])}"><small>${PR[j]}</small>${esc(f)}</button>`).join('')}</div>`};
   return `<div class="conj"><div class="ct">${T.map(([x,l])=>`<button data-tense="${x}" aria-pressed="${x===k}">${l}</button>`).join('')}<button class="say sm" data-all-btn aria-label="Hear all forms">${spk} All</button></div>${T.map(grid).join('')}</div>`};
+ const micBtn=()=>typeof talk!=='undefined'&&talk.d?`<button class="mic${talk.on?' on':''}" data-mic aria-label="Say it aloud and check">${mic}<span>${talk.on?' Stop':' Say it'}</span></button>`:'';
  const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
  const sayBtn=(txt,lbl,cls='')=>`<button class="say ${cls}" data-say="${esc(txt)}" aria-label="${esc(lbl)}">${spk}${cls?'':' Hear it'}</button>`;
- const esSide=`${tag}<div class="big"><p class="word">${esc(c.es)}</p>${c.g?`<p class="sub">Grammar</p>`:''}<div>${sayBtn(c.es,'Hear '+c.es)}</div></div><p class="hint">Recall the meaning, then tap to check</p>`;
- const enSide=`${tag}<div class="big"><p class="word">${esc(c.en)}</p><p class="sub">Say it in Spanish, then flip</p></div><p class="hint">Tap to reveal</p>`;
- const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${conj(c)}${c.xe?`<div class="ex">${sayBtn(c.xe,'Hear the example','sm')}<p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
+ const esSide=`${tag}<div class="big"><p class="word">${esc(c.es)}</p>${c.g?`<p class="sub">Grammar</p>`:''}<div class="btns">${sayBtn(c.es,'Hear '+c.es)}${micBtn()}</div></div><p class="hint">Recall the meaning, then tap to check</p>`;
+ const enSide=`${tag}<div class="big"><p class="word">${esc(c.en)}</p><p class="sub">Say it in Spanish, then flip</p><div class="btns">${micBtn()}</div></div><p class="hint">Tap to reveal</p>`;
+ const full=`${tag}<h2>${esc(c.es)}</h2><div class="row" style="margin-top:0">${sayBtn(c.es,'Hear '+c.es)}${micBtn()}<span class="mean">${esc(c.en)}</span></div>${c.rule?`<div class="rule">${rich(c.rule)}</div>`:''}${c.nt?`<div class="tip">${rich(c.nt)}</div>`:''}${conj(c)}${c.xe?`<div class="ex">${sayBtn(c.xe,'Hear the example','sm')}<p>${esc(c.xe)}<i>${esc(c.xn)}</i></p></div>`:''}`;
  $('front').innerHTML=dir==='es'?esSide:enSide;
  $('back').innerHTML=full;
  const N=['Again','Hard','Good','Easy'];$('grades').innerHTML=[3,2,1,0].map((g,k)=>`<button class="g${g}" data-g="${g}" aria-keyshortcuts="${k+1}">${k+1} · ${N[g]}<small>${fmt(plan(c,g).due-now())}</small></button>`).join('');
- if(auto&&dir==='es')say(c.es);
+ if(auto&&dir==='es'&&!quiet)say(c.es);
 }
 function flip(){if(!order[i])return;flipped=!flipped;$('card').classList.toggle('flip',flipped);$('grades').hidden=!flipped;if(flipped&&auto&&dir==='en')say(order[i].es)}
 function go(d){if(!order.length)return;i=(i+d+order.length)%order.length;render()}
@@ -268,7 +280,8 @@ function grade(g){
 }
 // events
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.dataset.t;store.set('topic',topic);build()};
-$('card').onclick=e=>{const tb=e.target.closest('[data-tense]');if(tb){e.stopPropagation();tense=tb.dataset.tense;const box=tb.closest('.conj');box.querySelectorAll('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',x===tb));box.querySelectorAll('.cg').forEach(g=>g.hidden=g.dataset.k!==tense);return}
+$('card').onclick=e=>{if(e.detail>0)e.target.closest('button')?.blur();const mb=e.target.closest('[data-mic]');if(mb){e.stopPropagation();talk.start(order[i]);return}
+ const tb=e.target.closest('[data-tense]');if(tb){e.stopPropagation();tense=tb.dataset.tense;const box=tb.closest('.conj');box.querySelectorAll('[data-tense]').forEach(x=>x.setAttribute('aria-pressed',x===tb));box.querySelectorAll('.cg').forEach(g=>g.hidden=g.dataset.k!==tense);return}
  const ab=e.target.closest('[data-all-btn]');if(ab){e.stopPropagation();const g=ab.closest('.conj').querySelector('.cg:not([hidden])');if(g)say(g.dataset.all,ab);return}
  if(e.target.closest('#more')){e.stopPropagation();gen.run(topic);return}const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b);return}flip()};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
@@ -335,6 +348,52 @@ gen.add(store.get('extra',[]));
  gen.ask=a||null;
  if(db){gen.db=db;db.collection('extra').onSnapshot(snap=>{if(gen.add(snap.docs.map(d=>d.data()).filter(Boolean).map(r=>({...r,rule:r.rule||''}))))gen.refresh()},()=>{})}
  if(gen.ask){if(!order[i])render();gen.check()}
+}catch{}})();
+// speaking check: dictation turns speech into text, the page compares it with the card, Claude comments
+const talk={d:null,on:false,card:null,heard:'',timer:0,
+ norm:t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(),
+ sim(a,b){if(!a||!b)return 0;const m=a.length,n=b.length;let p=[...Array(n+1).keys()];
+  for(let x=1;x<=m;x++){const q=[x];for(let y=1;y<=n;y++)q[y]=Math.min(p[y]+1,q[y-1]+1,p[y-1]+(a[x-1]===b[y-1]?0:1));p=q}
+  return 1-p[n]/Math.max(m,n)},
+ box(h){const el=$('speak');el.hidden=!h;el.innerHTML=h||''},
+ mics(){document.querySelectorAll('[data-mic]').forEach(b=>{b.classList.toggle('on',this.on);b.lastChild.textContent=this.on?' Stop':' Say it'})},
+ start(c){
+  if(!this.d||!c)return;
+  if(this.on){Promise.resolve(this.d.stop()).catch(()=>{});return}
+  this.card=c;this.heard='';
+  Promise.resolve(this.d.start()).catch(e=>{
+   if(e?.code==='not_granted'){this.d=null;this.box('<p>Speech input is turned off, so the Say it button is hidden.</p>');quiet=true;render();quiet=false;$('speak').hidden=false;$('speak').innerHTML='<p>Speech input is turned off, so the Say it button is hidden.</p>'}
+   else this.box('<p>The microphone could not start. Tap Say it to try again.</p>')});
+  this.box('<p class="lbl">Listening… say the word or the example sentence.</p><p class="said" id="live"></p>');
+  clearTimeout(this.timer);this.timer=setTimeout(()=>{if(this.on)Promise.resolve(this.d.stop()).catch(()=>{})},10000);
+ },
+ async check(){
+  const c=this.card,heard=this.heard.trim();if(!c)return;
+  if(!heard){this.box('<p>I didn’t catch anything. Tap Say it and speak right after.</p>');return}
+  const forms=[c.pr,c.pa].filter(Boolean).flatMap(f=>f.split('|').map((x,j)=>x.includes(' ')?x:PR[j].split('/')[0]+' '+x));
+  const targets=[c.es,c.xe,...forms].filter(Boolean),h=this.norm(heard);
+  let best=targets[0],score=0;for(const t of targets){const v=this.sim(h,this.norm(t));if(v>score){score=v;best=t}}
+  const pct=Math.round(score*100);
+  this.box(`<p class="lbl">It heard</p><p class="said">“${esc(heard)}”</p><p class="lbl">Card</p><p class="said">“${esc(best)}”</p><div class="mt"><span style="width:${pct}%"></span></div><p class="lbl">${pct}% match</p><p id="fb"></p>`);
+  const fb=$('fb');
+  if(score>=0.95){fb.textContent='¡Perfecto! The transcriber understood you exactly.';return}
+  if(!gen.ask){fb.textContent=pct>=70?'Close. Listen to the card again and compare.':'Quite different. Listen to the card again, then try once more.';return}
+  fb.textContent='Claude is comparing…';
+  try{
+   const r=await gen.ask(`A learner of Spanish said a flashcard aloud. A speech-to-text tool, which may have assumed English, transcribed it.
+Target: "${best}" (meaning: ${c.en})
+Transcript: "${heard}"
+You only see the transcript, not the audio. Infer the most likely cause of each difference: a pronunciation problem (for example r vs rr, vowel quality, stress, a missing final s, ñ, silent h; b and v sound the same in Spanish, so never blame that), a wrong word or verb form, or the transcriber hearing it as English. Do not mention accent marks, capitals or punctuation, which the transcriber decides. Reply in English in two or three short, specific, encouraging sentences, no preamble.`,{modelTier:'quick'});
+   fb.textContent=(r?.text||'').trim()||'No feedback this time.';
+  }catch(e){fb.textContent=e?.code==='rate_limited'?'Claude is busy. Try again in a minute.':'Feedback is unavailable right now.'}
+ }
+};
+(async()=>{try{
+ const d=await window.claude?.use?.('dictation');if(!d)return;talk.d=d;
+ d.onPartial(({text})=>{const l=$('live');if(l)l.textContent=(talk.heard+' '+text).trim()});
+ d.onFinal(({text})=>{talk.heard=(talk.heard+' '+text).trim();const l=$('live');if(l)l.textContent=talk.heard;Promise.resolve(d.stop()).catch(()=>{})});
+ d.onState(({state})=>{const was=talk.on;talk.on=state==='listening';talk.mics();if(was&&!talk.on){clearTimeout(talk.timer);talk.check()}});
+ if(order[i]){quiet=true;render();quiet=false;if(flipped){$('card').classList.add('flip');$('grades').hidden=false}}
 }catch{}})();
 build();
 // account sync: private per-person progress in the Claude db, browser copy as cache

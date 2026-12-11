@@ -43,6 +43,15 @@ screen also has an "Ask Claude for more cards" button. These cards are marked
 this file: ask Claude to review them and merge the good ones into
 `cards.csv`.
 
+## Speaking check (trial)
+
+Cards have a **Say it** button. Your speech is turned into text, compared
+with the card's word, example sentence or verb forms, and scored as a %
+match. When it isn't an exact match, Claude suggests what probably went
+wrong. Claude sees only the transcript, never the audio, so this checks
+whether you were understood, not your accent. It works in Chromium browsers
+(Chrome, Edge) and the Claude desktop app's main window.
+
 ## Progress
 
 Review progress is not stored here. It lives in the artifact's private
